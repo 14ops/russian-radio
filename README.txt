@@ -1,5 +1,5 @@
-POVTORI FM v2.3.0: Russian A1 and A2 radio, USB edition
-=======================================================
+POVTORI FM v2.4.0: Russian and German A1/A2 radio, USB edition
+===============================================================
 
 START
 1. Copy the whole Povtori-FM folder onto your USB stick.
@@ -21,6 +21,13 @@ Double-click "Update Povtori FM.cmd". It downloads only the files that changed o
 missing, checks each one, then puts it in place. Usually a few MB. It also repairs a copy
 with missing or damaged files. If Windows says "Windows protected your PC", click
 More info, then Run anyway.
+
+
+NEW IN v2.4.0
+- German side: tap Deutsch at the top. Hosts Nina and Tom, the story of Lena and her
+  cat Bruno in Berlin, a 12-lesson German course, German voices, games and dictation.
+  It keeps its own words and progress. Tap Русский to go back.
+- Questions and story ideas take up to 5000 characters.
 
 
 NEW IN v2.3.0

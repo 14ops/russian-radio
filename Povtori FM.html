@@ -63,13 +63,15 @@ button{cursor:pointer}
 .doodles svg{position:absolute;overflow:visible;fill:none;stroke:var(--band-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .doodles .fill{fill:var(--band-ink);stroke:none}
 .dd-brush{left:calc(50% - 50vw - 6px);top:-8px;width:150px;height:74px;opacity:.95}
-.dd-crown{left:36%;top:18px;width:44px;height:34px;transform:rotate(-12deg)}
+.dd-crown{left:39.5%;top:18px;width:44px;height:34px;transform:rotate(-12deg)}
 .dd-star{left:61%;top:14px;width:34px;height:34px;transform:rotate(14deg)}
-.dd-dots{left:47%;top:30px;width:40px;height:40px}
-.dd-x1{left:32%;top:56px;width:13px;height:13px}
+.dd-dots{left:49.5%;top:28px;width:40px;height:40px}
+.dd-x1{left:43.5%;top:64px;width:13px;height:13px}
 .dd-x2{left:67%;top:52px;width:13px;height:13px}
 .dd-burst{left:55%;top:50px;width:24px;height:24px}
-.dd-loop{left:41.5%;top:44px;width:30px;height:40px;transform:rotate(-20deg)}
+.dd-loop{left:45.5%;top:42px;width:30px;height:40px;transform:rotate(-20deg)}
+/* three switch groups fill the right of the header on wide screens: the star, a cross and the burst would sit under them */
+@media (min-width:921px){.dd-star,.dd-x2,.dd-burst{display:none}}
 @media (max-width:600px){.logo{font-size:34px}.st-btn{padding:2px 4px 1px}.st-btn b{font-size:11.5px}.st-btn small{font-size:8.5px}}
 @media (max-width:920px){.dd-crown{left:auto;right:10px;top:76px}.dd-star{left:auto;right:58px;top:118px}.dd-dots{left:auto;right:14px;top:128px}.dd-x1{left:auto;right:110px;top:84px}.dd-x2,.dd-loop,.dd-burst{display:none}}
 @media (min-width:921px) and (max-width:1120px){.dd-crown,.dd-loop,.dd-burst{display:none}}
@@ -221,7 +223,9 @@ h3 small{font:500 10.5px var(--font-mono);letter-spacing:.08em;text-transform:up
 .hint{margin:0;font-size:13.5px;color:var(--ink-2)}
 .fine{margin:0;font-size:12px;color:var(--ink-2)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>input{flex:1 1 180px}
+.row>input,.row>textarea{flex:1 1 180px}
+.count{display:block;text-align:right;margin-top:-4px}
+.q-text{max-height:9.5em;overflow-y:auto}
 .between{justify-content:space-between}
 .stack{display:grid;gap:8px}
 .btn{height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:#FFFFFF;font-weight:600;font-size:14px;white-space:nowrap}
@@ -367,6 +371,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
 </style>
 <script src="app/anthropic-sdk.js"></script>
 <script src="data/course.js"></script>
+<script src="data/course-de.js"></script>
 </head>
 <body>
 
@@ -384,17 +389,21 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
     </div>
     <div class="brand">
       <span class="lamp" id="lamp">В эфире</span>
-      <div class="logo"><span data-ru>ПОВТОРИ́</span><span class="fm">FM</span></div>
+      <div class="logo"><span data-ru data-de="WIEDERHOLE">ПОВТОРИ́</span><span class="fm">FM</span></div>
       <span class="readout" id="readout">98,0 МГц</span>
     </div>
     <div class="switches">
+      <div class="mode" role="group" aria-label="Language you learn">
+        <button type="button" id="lgRU" aria-pressed="true"><b>Русский</b><small>Russian</small></button>
+        <button type="button" id="lgDE" aria-pressed="false"><b>Deutsch</b><small>German</small></button>
+      </div>
       <div class="mode" role="group" aria-label="Level">
         <button type="button" id="lvA1" aria-pressed="true"><b>A1</b><small>Basics</small></button>
         <button type="button" id="lvA2" aria-pressed="false"><b>A2</b><small>Past, cases</small></button>
       </div>
       <div class="mode" role="group" aria-label="More talk or more music">
-        <button type="button" id="modeTalk" aria-pressed="true"><b data-ru>Болтовня́</b><small>More talk</small></button>
-        <button type="button" id="modeMusic" aria-pressed="false"><b data-ru>Му́зыка</b><small>More music</small></button>
+        <button type="button" id="modeTalk" aria-pressed="true"><b data-ru data-de="Plaudern">Болтовня́</b><small>More talk</small></button>
+        <button type="button" id="modeMusic" aria-pressed="false"><b data-ru data-de="Musik">Му́зыка</b><small>More music</small></button>
       </div>
     </div>
   </header>
@@ -416,7 +425,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
         </div>
 
         <div class="studio">
-          <div class="host n" id="hostN"><div class="grille" aria-hidden="true"><span class="init">Н</span></div><div class="hname" data-ru>Ни́ка</div><div class="hrole" data-ru>веду́щая</div></div>
+          <div class="host n" id="hostN"><div class="grille" aria-hidden="true"><span class="init">Н</span></div><div class="hname" data-ru data-de="Nina">Ни́ка</div><div class="hrole" data-ru data-de="Moderatorin">веду́щая</div></div>
           <div class="now">
             <div class="seg-meta"><span id="segKind">ИСТОРИЯ</span><span class="src" id="segSrc">studio tape</span><span id="nowTag" class="tag"></span><span id="chord" class="tag" hidden></span></div>
             <h2 class="seg-title" id="segTitle"></h2>
@@ -424,10 +433,10 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
             <p class="line-en" id="nowEn"></p>
             <div class="turn" id="turn" hidden>
               <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="turnProg" cx="18" cy="18" r="15"/></svg>
-              <div><b data-ru>Твоя́ о́чередь!</b><small>Say it out loud</small></div>
+              <div><b data-ru data-de="Du bist dran!">Твоя́ о́чередь!</b><small>Say it out loud</small></div>
             </div>
           </div>
-          <div class="host t" id="hostT"><div class="grille" aria-hidden="true"><span class="init">Т</span></div><div class="hname" data-ru>Тёма</div><div class="hrole" data-ru>веду́щий</div></div>
+          <div class="host t" id="hostT"><div class="grille" aria-hidden="true"><span class="init">Т</span></div><div class="hname" data-ru data-de="Tom">Тёма</div><div class="hrole" data-ru data-de="Moderator">веду́щий</div></div>
         </div>
 
         <div class="transport">
@@ -437,11 +446,11 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
           </button>
           <div class="play-label"><b id="playWord">Слушать</b><small id="playSub">Listen</small></div>
           <div class="tools">
-            <button type="button" class="tool" id="againBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span><b data-ru>Ещё раз</b><small>Again</small></span></button>
-            <button type="button" class="tool" id="skipBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9-7zM15 5h3v14h-3z" fill="currentColor"/></svg><span><b data-ru>Да́льше</b><small>Skip</small></span></button>
+            <button type="button" class="tool" id="againBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span><b data-ru data-de="Nochmal">Ещё раз</b><small>Again</small></span></button>
+            <button type="button" class="tool" id="skipBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9-7zM15 5h3v14h-3z" fill="currentColor"/></svg><span><b data-ru data-de="Weiter">Да́льше</b><small>Skip</small></span></button>
             <button type="button" class="tool" id="speedBtn"><span><b id="speedVal">1×</b><small>Speed</small></span></button>
             <button type="button" class="tool" id="enBtn" aria-pressed="true"><span><b>EN</b><small>Text</small></span></button>
-            <button type="button" class="tool" id="setBtn" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span><b data-ru>Голоса́</b><small>Voices</small></span></button>
+            <button type="button" class="tool" id="setBtn" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span><b data-ru data-de="Stimmen">Голоса́</b><small>Voices</small></span></button>
           </div>
         </div>
 
@@ -490,29 +499,29 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </section>
 
       <section class="card log" aria-label="Transcript">
-        <div class="log-head"><h3><span data-ru>Эфи́р</span><small>Transcript</small></h3><span class="fine" id="logCount"></span></div>
+        <div class="log-head"><h3><span data-ru data-de="Sendung">Эфи́р</span><small>Transcript</small></h3><span class="fine" id="logCount"></span></div>
         <ol class="log-list" id="logList"></ol>
       </section>
     </div>
 
     <aside class="card desk" aria-label="Studio desk">
       <div class="tabs" role="tablist" aria-label="Studio desk">
-        <button type="button" class="tab" role="tab" data-tab="inbox" id="t-inbox" aria-controls="p-inbox" aria-selected="true"><b data-ru>Вопро́сы</b><small>Inbox</small><i class="badge" id="bInbox" hidden></i></button>
-        <button type="button" class="tab" role="tab" data-tab="words" id="t-words" aria-controls="p-words" aria-selected="false"><b data-ru>Слова́</b><small>Words</small><i class="badge" id="bWords" hidden></i></button>
-        <button type="button" class="tab" role="tab" data-tab="docs" id="t-docs" aria-controls="p-docs" aria-selected="false"><b data-ru>Те́ксты</b><small>Docs</small><i class="badge" id="bDocs" hidden></i></button>
-        <button type="button" class="tab" role="tab" data-tab="game" id="t-game" aria-controls="p-game" aria-selected="false"><b data-ru>Игра́</b><small>Game</small><i class="badge" id="bGame" hidden></i></button>
-        <button type="button" class="tab" role="tab" data-tab="voice" id="t-voice" aria-controls="p-voice" aria-selected="false"><b data-ru>Го́лос</b><small>Voice</small></button>
-        <button type="button" class="tab" role="tab" data-tab="story" id="t-story" aria-controls="p-story" aria-selected="false"><b data-ru>Исто́рия</b><small>Story</small></button>
-        <button type="button" class="tab" role="tab" data-tab="dict" id="t-dict" aria-controls="p-dict" aria-selected="false"><b data-ru>Дикта́нт</b><small>Dictation</small></button>
-        <button type="button" class="tab" role="tab" data-tab="prog" id="t-prog" aria-controls="p-prog" aria-selected="false"><b data-ru>Прогре́сс</b><small>Progress</small></button>
+        <button type="button" class="tab" role="tab" data-tab="inbox" id="t-inbox" aria-controls="p-inbox" aria-selected="true"><b data-ru data-de="Fragen">Вопро́сы</b><small>Inbox</small><i class="badge" id="bInbox" hidden></i></button>
+        <button type="button" class="tab" role="tab" data-tab="words" id="t-words" aria-controls="p-words" aria-selected="false"><b data-ru data-de="Wörter">Слова́</b><small>Words</small><i class="badge" id="bWords" hidden></i></button>
+        <button type="button" class="tab" role="tab" data-tab="docs" id="t-docs" aria-controls="p-docs" aria-selected="false"><b data-ru data-de="Texte">Те́ксты</b><small>Docs</small><i class="badge" id="bDocs" hidden></i></button>
+        <button type="button" class="tab" role="tab" data-tab="game" id="t-game" aria-controls="p-game" aria-selected="false"><b data-ru data-de="Spiel">Игра́</b><small>Game</small><i class="badge" id="bGame" hidden></i></button>
+        <button type="button" class="tab" role="tab" data-tab="voice" id="t-voice" aria-controls="p-voice" aria-selected="false"><b data-ru data-de="Stimme">Го́лос</b><small>Voice</small></button>
+        <button type="button" class="tab" role="tab" data-tab="story" id="t-story" aria-controls="p-story" aria-selected="false"><b data-ru data-de="Geschichte">Исто́рия</b><small>Story</small></button>
+        <button type="button" class="tab" role="tab" data-tab="dict" id="t-dict" aria-controls="p-dict" aria-selected="false"><b data-ru data-de="Diktat">Дикта́нт</b><small>Dictation</small></button>
+        <button type="button" class="tab" role="tab" data-tab="prog" id="t-prog" aria-controls="p-prog" aria-selected="false"><b data-ru data-de="Fortschritt">Прогре́сс</b><small>Progress</small></button>
       </div>
 
       <div class="panel" role="tabpanel" id="p-inbox" aria-labelledby="t-inbox">
-        <h3><span data-ru>Вопро́с в студи́ю</span><small>Ask the hosts</small></h3>
+        <h3><span data-ru data-de="Frage ins Studio">Вопро́с в студи́ю</span><small>Ask the hosts</small></h3>
         <p class="hint">Ask anything about Russian. Nika and Tyoma read it on air, then go deep on it.</p>
         <form id="askForm" class="stack">
           <label class="sr" for="askText">Your question</label>
-          <textarea id="askText" rows="3" maxlength="600" placeholder="How do I say “I’m tired”?"></textarea>
+          <textarea id="askText" rows="3" maxlength="5000" placeholder="How do I say “I’m tired”?"></textarea>
           <div class="row between"><button class="btn" type="submit">Send to studio</button><span class="fine" id="askNote"></span></div>
         </form>
         <div class="chips" id="askChips" aria-label="Question ideas"></div>
@@ -520,7 +529,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-words" aria-labelledby="t-words" hidden>
-        <h3><span data-ru>Мои́ слова́</span><small>Your words</small></h3>
+        <h3><span data-ru data-de="Meine Wörter">Мои́ слова́</span><small>Your words</small></h3>
         <p class="hint">Add words in Russian or English, or tap any word in the transcript to look it up. When words are due, run a 2-minute review: a right answer moves a word to its next gap (1, 3, 7, 16 days), a miss brings it back sooner. The hosts also put due words into new stories and drills.</p>
         <div class="review"><div class="row between"><button type="button" class="btn" id="revStart">Review due words</button><span class="fine" id="revInfo"></span></div><div class="rev-card" id="revCard" hidden></div></div>
         <form id="wordForm" class="row">
@@ -534,7 +543,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-docs" aria-labelledby="t-docs" hidden>
-        <h3><span data-ru>Мои́ те́ксты</span><small>Your docs</small></h3>
+        <h3><span data-ru data-de="Meine Texte">Мои́ те́ксты</span><small>Your docs</small></h3>
         <p class="hint">Upload class notes, a PDF, a Word file, or a photo of a textbook page. The hosts teach from it, one piece at a time.</p>
         <label class="drop" id="docDrop"><input type="file" id="docFile" multiple accept=".txt,.md,.csv,.srt,.vtt,.pdf,.docx,image/*"><b>Drop files or tap to choose</b><small>.txt .md .pdf .docx and photos</small></label>
         <details class="paste"><summary>Paste text instead</summary>
@@ -547,7 +556,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-game" aria-labelledby="t-game" hidden>
-        <h3><span data-ru>Угада́й, что э́то?</span><small>Guess what it is</small></h3>
+        <h3><span data-ru data-de="Was ist das?">Угада́й, что э́то?</span><small>Guess what it is</small></h3>
         <p class="hint">The hosts describe a thing in simple Russian. Guess early for more points: 3 after the first clue, then 2, then 1.</p>
         <div class="score"><div><b id="gScore">0</b><small>points</small></div><div><b id="gRounds">0</b><small>rounds</small></div><div><b id="gStreak">0</b><small>streak</small></div></div>
         <div class="quiz" id="quizBox" hidden></div>
@@ -566,7 +575,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-voice" aria-labelledby="t-voice" hidden>
-        <h3><span data-ru>Голосово́е</span><small>Voice check</small></h3>
+        <h3><span data-ru data-de="Sprachnachricht">Голосово́е</span><small>Voice check</small></h3>
         <p class="hint">Record yourself saying the phrase, or upload a voice memo. The hosts play it on air and rate it.</p>
         <label class="field">Phrase you will say<input id="vTarget" lang="ru" autocomplete="off"></label>
         <div class="chips" id="vChips" aria-label="Phrases from the show"></div>
@@ -577,32 +586,32 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-story" aria-labelledby="t-story" hidden>
-        <h3><span data-ru>Курс</span><small>Course</small></h3>
-        <p class="hint">30 lessons from A1 to A2, written by hand, with every stress mark checked against a dictionary. The radio plays the next lesson every other segment, then a 3-question quiz. Each lesson's words join your word list for review.</p>
+        <h3><span data-ru data-de="Kurs">Курс</span><small>Course</small></h3>
+        <p class="hint" id="cIntro">30 lessons from A1 to A2, written by hand, with every stress mark checked against a dictionary. The radio plays the next lesson every other segment, then a 3-question quiz. Each lesson's words join your word list for review.</p>
         <div class="row between"><button type="button" class="btn" id="cNext">Play lesson 1</button><span class="fine" id="cStats"></span></div>
         <ol class="list course-list" id="cList"></ol>
         <h3 id="sTitle"></h3>
         <p class="hint" id="sPremise"></p>
         <form id="steerForm" class="row">
           <label class="sr" for="steerText">Idea for the next episode</label>
-          <input id="steerText" placeholder="Next episode: Boris goes to the market" autocomplete="off">
+          <textarea id="steerText" rows="2" maxlength="5000" placeholder="Next episode: Boris goes to the market"></textarea>
           <button class="btn" type="submit">Send idea</button>
         </form>
         <p class="fine" id="steerNote"></p>
         <ol class="list" id="sEps"></ol>
-        <h3><span data-ru>С собо́й</span><small>Take it with you</small></h3>
+        <h3><span data-ru data-de="Zum Mitnehmen">С собо́й</span><small>Take it with you</small></h3>
         <p class="fine">Save an episode as an MP3 for your phone, the bus or the gym. About 5 MB per 10 minutes. It uses the AI voices, including the pauses where you repeat.</p>
         <ul class="list" id="sSaves"></ul>
         <details class="paste"><summary>Start a new story</summary>
           <label class="sr" for="newPremise">New story idea</label>
-          <textarea id="newPremise" rows="3" placeholder="A barista in Kazan and her very loud parrot"></textarea>
+          <textarea id="newPremise" rows="3" maxlength="5000" placeholder="A barista in Kazan and her very loud parrot"></textarea>
           <button class="btn" id="newStoryBtn" type="button">Start new story</button>
         </details>
       </div>
 
       <div class="panel" role="tabpanel" id="p-dict" aria-labelledby="t-dict" hidden>
-        <h3><span data-ru>Дикта́нт</span><small>Dictation</small></h3>
-        <p class="hint">Hear a line from the show, type it, and see every wrong letter. The radio pauses while you work. Е and Ё count as the same letter, and punctuation does not count.</p>
+        <h3><span data-ru data-de="Diktat">Дикта́нт</span><small>Dictation</small></h3>
+        <p class="hint" id="dkIntro">Hear a line from the show, type it, and see every wrong letter. The radio pauses while you work. Е and Ё count as the same letter, and punctuation does not count.</p>
         <div class="row"><button type="button" class="btn" id="dkPlay">Hear it</button><button type="button" class="btn ghost" id="dkSlow">Slower</button><button type="button" class="btn ghost" id="dkNext">New line</button></div>
         <p class="fine" id="dkInfo"></p>
         <form id="dkForm" class="stack">
@@ -616,7 +625,7 @@ details.paste summary{cursor:pointer;font-weight:600;font-size:13.5px}
       </div>
 
       <div class="panel" role="tabpanel" id="p-prog" aria-labelledby="t-prog" hidden>
-        <h3><span data-ru>Прогре́сс</span><small>Your progress</small></h3>
+        <h3><span data-ru data-de="Fortschritt">Прогре́сс</span><small>Your progress</small></h3>
         <div class="score four"><div><b id="prToday">0</b><small>min today</small></div><div><b id="prStreak">0</b><small>day streak</small></div><div><b id="prKnown">0</b><small>words known</small></div><div><b id="prHours">0</b><small>hours total</small></div></div>
         <p class="fine" id="prStreakNote"></p>
         <figure class="bars-fig">
@@ -743,8 +752,29 @@ Dbg.load();
 window.addEventListener('error', (e) => { Dbg.add('error', [(e && e.message) || 'Script error', e && e.filename ? '(' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : '']); });
 window.addEventListener('unhandledrejection', (e) => { Dbg.add('error', ['Unhandled promise rejection:', e && e.reason]); });
 
+/* ---------- which language this page teaches: Russian, or German since v2.4. The page loads one side at a time ---------- */
+const LANG = (() => { try { const s = JSON.parse(localStorage.getItem('povtori:settings') || 'null'); return s && s.lang === 'de' ? 'de' : 'ru'; } catch (e) { return 'ru'; } })();
+const DE = LANG === 'de';
+const T2 = (ru, de) => (DE ? de : ru);
+const TL = DE
+  ? { code: 'de', bcp: 'de-DE', name: 'German', native: 'Deutsch', N: 'Nina', T: 'Tom', logo: 'WIEDERHOLE', station: 'Wiederhole FM', listen: 'Hören', pause: 'Pause', storyId: 'lena' }
+  : { code: 'ru', bcp: 'ru-RU', name: 'Russian', native: 'Русский', N: 'Ни́ка', T: 'Тёма', logo: 'ПОВТОРИ́', station: 'Повтори́ FM', listen: 'Слу́шать', pause: 'Па́уза', storyId: 'masha' };
+/* the German side keeps its own words, story, docs, game score, progress and course in storage keys that start with de: */
+const DK = (k) => (DE ? 'de:' + k : k);
+/* English interface text written for the Russian side, adjusted for the German side */
+const tr = (s) => (DE ? String(s).replace(/Слушать/g, 'Hören').replace(/\bRussian\b/g, 'German').replace(/\bNika\b/g, 'Nina').replace(/\bTyoma\b/g, 'Tom').replace(/\bMasha\b/g, 'Lena').replace(/\bBoris\b/g, 'Bruno').replace(/\bMoscow\b/g, 'Berlin').replace(/\bKazan\b/g, 'Hamburg') : s);
+/* German words inside an English line sit in «guillemets», so the app reads them with the German voice */
+const isTL = (s) => (DE ? /[äöüÄÖÜß«]/.test(s || '') || /^\s*(der|die|das|ein|eine)\s/i.test(s || '') || /^\s*[A-ZÄÖÜ]/.test(s || '') : /[Ѐ-ӿ]/.test(s || ''));
+
+/* ---------- the German side: hosts Nina (N) and Tom (T), the story of Lena and her cat Bruno in Berlin ---------- */
+const KINDS_DE = {
+  music: { ru: 'MUSIK', en: 'Music', f: 89.6 }, words: { ru: 'WÖRTER', en: 'Word drill', f: 92.4 }, doc: { ru: 'TEXT', en: 'Your doc', f: 95.2 },
+  story: { ru: 'GESCHICHTE', en: 'Story', f: 98.0 }, inbox: { ru: 'FRAGE', en: 'Your question', f: 100.8 }, game: { ru: 'SPIEL', en: 'Guessing game', f: 103.6 },
+  voice: { ru: 'STIMME', en: 'Voice check', f: 106.4 }, quiz: { ru: 'QUIZ', en: 'Story quiz', f: 103.6 }, course: { ru: 'KURS', en: 'Course lesson', f: 98.0 },
+};
+
 /* ---------- stations, offline studio tapes ---------- */
-const KINDS = {
+const KINDS = DE ? KINDS_DE : {
   music: { ru: 'МУЗЫКА', en: 'Music', f: 89.6 },
   words: { ru: 'СЛОВА', en: 'Word drill', f: 92.4 },
   doc: { ru: 'ТЕКСТ', en: 'Your doc', f: 95.2 },
@@ -759,8 +789,166 @@ const pctOf = (f) => 6 + ((f - 88) / 20) * 88;
 const L = (who, ru, en) => ({ who, ru, en });
 const R = (who, ru, en) => ({ who, ru, en, repeat: true });
 const E = (who, en) => ({ who, lang: 'en', en });
+const OFF_DE = {
+  intro: { kind: 'story', title: 'Wiederhole FM. Der Anfang', offline: true, lines: [
+    L('N', 'Hallo! Ihr hört Wiederhole FM.', 'Hi! You are listening to Wiederhole FM.'),
+    L('T', 'Hallo, hallo! Ich bin Tom.', 'Hey, hey! I am Tom.'),
+    L('N', 'Und ich bin Nina.', 'And I am Nina.'),
+    L('T', 'Wir sprechen langsam.', 'We speak slowly.'),
+    L('N', 'Und wir wiederholen viel.', 'And we repeat a lot.'),
+    E('N', 'When you hear the chime, it is your turn. Say the phrase out loud. Then we say it again, slowly.'),
+    R('T', 'Hallo!', 'Hi!'),
+    R('N', 'Wie geht es dir?', 'How are you?'),
+    R('T', 'Gut, danke!', 'Good, thanks!'),
+    L('N', 'Super!', 'Great!'),
+    E('T', 'Send us questions, your words, your class notes and voice messages. We use all of it on air.'),
+    L('N', 'Und jetzt eine Geschichte!', 'And now, a story!'),
+  ] },
+  welcome: { kind: 'story', title: 'Willkommen zurück!', offline: true, lines: [
+    L('N', 'Willkommen zurück! Hier ist Wiederhole FM.', 'Welcome back! This is Wiederhole FM.'),
+    L('T', 'Wir erzählen die Geschichte weiter.', 'We continue the story.'),
+    R('N', 'Hör zu und sprich nach!', 'Listen and repeat!'),
+  ] },
+  ep1: { kind: 'story', title: 'Folge 1. Lena und Bruno', offline: true, meta: { episode: 1, storyId: 'lena', recap: 'Lena, a student in Berlin, lives with Bruno, a big ginger cat who drinks milk and wants fish. She leaves for university by subway. Bruno looks out the window, sees a dog, and the dog sees him.', newWords: [{ ru: 'der Kater', en: 'tomcat' }, { ru: 'die Milch', en: 'milk' }, { ru: 'der Fisch', en: 'fish' }, { ru: 'der Hund', en: 'dog' }, { ru: 'das Fenster', en: 'window' }, { ru: 'die U-Bahn', en: 'subway' }] }, lines: [
+    L('T', 'Das ist Lena.', 'This is Lena.'),
+    L('N', 'Lena ist Studentin. Sie wohnt in Berlin.', 'Lena is a student. She lives in Berlin.'),
+    L('T', 'Lena hat einen Kater.', 'Lena has a tomcat.'),
+    L('N', 'Der Kater heißt Bruno.', 'The cat is called Bruno.'),
+    L('T', 'Bruno ist groß und rot.', 'Bruno is big and ginger.'),
+    R('N', 'Ein roter Kater.', 'A ginger cat.'),
+    L('T', 'Es ist Morgen. Lena trinkt Kaffee.', 'It is morning. Lena drinks coffee.'),
+    L('N', 'Bruno trinkt keinen Kaffee.', 'Bruno does not drink coffee.'),
+    L('T', 'Bruno trinkt Milch!', 'Bruno drinks milk!'),
+    R('N', 'Der Kater trinkt Milch.', 'The cat drinks milk.'),
+    L('T', 'Lena sagt: Bruno, ich gehe zur Uni.', 'Lena says: Bruno, I am going to the university.'),
+    L('N', 'Bruno sagt: Miau.', 'Bruno says: meow.'),
+    L('T', 'Das heißt: Okay. Und wo ist mein Fisch?', 'That means: OK. And where is my fish?'),
+    R('N', 'Wo ist mein Fisch?', 'Where is my fish?'),
+    L('T', 'Lena fährt mit der U-Bahn.', 'Lena takes the subway.'),
+    L('N', 'Und Bruno schaut aus dem Fenster.', 'And Bruno looks out the window.'),
+    L('T', 'Er sieht einen Hund.', 'He sees a dog.'),
+    L('N', 'Und der Hund sieht Bruno!', 'And the dog sees Bruno!'),
+    L('T', 'Oh, oh. Was passiert jetzt?', 'Uh-oh. What happens now?'),
+    L('N', 'Hör weiter zu!', 'Keep listening!'),
+  ] },
+  count: { kind: 'words', title: 'Wörter: Zählen mit Bruno', offline: true, lines: [
+    L('N', 'Lass uns zählen!', 'Let us count!'),
+    L('T', 'Eine Katze.', 'One cat.'),
+    L('N', 'Zwei Katzen.', 'Two cats.'),
+    L('T', 'Drei Katzen!', 'Three cats!'),
+    L('N', 'Tom, hast du drei Katzen?', 'Tom, do you have three cats?'),
+    L('T', 'Nein, ich habe eine Katze. Aber sie frisst wie drei.', 'No, I have one cat. But she eats like three.'),
+    R('N', 'Eins, zwei, drei.', 'One, two, three.'),
+    R('T', 'Vier, fünf.', 'Four, five.'),
+    E('N', 'Notice: «eine Katze», «zwei Katzen». Many feminine nouns add -n in the plural. Just listen for now.'),
+    R('T', 'Zwei Katzen.', 'Two cats.'),
+    L('N', 'Super! Du kannst zählen.', 'Great! You can count.'),
+  ] },
+  cafe: { kind: 'words', title: 'Wörter: Im Café', offline: true, lines: [
+    L('T', 'Wir sind im Café. Ich habe Hunger!', 'We are in a café. I am hungry!'),
+    L('N', 'Tom, du hast immer Hunger.', 'Tom, you are always hungry.'),
+    R('T', 'Ich möchte einen Kaffee.', 'I would like a coffee.'),
+    R('N', 'Einen Tee, bitte.', 'A tea, please.'),
+    L('T', 'Und ein Stück Kuchen, bitte!', 'And a piece of cake, please!'),
+    E('N', '«Ich möchte» is the polite way to order. It means: I would like.'),
+    R('N', 'Bitte.', 'Please.'),
+    L('T', 'Was kostet das?', 'How much is it?'),
+    R('N', 'Was kostet das?', 'How much is it?'),
+    L('T', 'Danke! Sehr lecker.', 'Thank you! Very tasty.'),
+  ] },
+};
+const OFF_GAMES_DE = [
+  { kind: 'game', title: 'Was ist das?', offline: true, game: {
+    answer: { ru: 'der Apfel', en: 'apple' }, accept: ['apfel', 'der apfel', 'ein apfel', 'äpfel', 'apple', 'apples'],
+    intro: [L('N', 'Und jetzt ein Spiel!', 'And now, a game!'), L('T', 'Rate mal: Was ist das?', 'Guess: what is it?'), E('N', 'Type your guess in the Game tab. German or English both count.')],
+    clues: [L('N', 'Er ist rund.', 'It is round.'), L('T', 'Er ist rot oder grün.', 'It is red or green.'), L('N', 'Das ist Obst. Er ist süß.', 'It is fruit. It is sweet.')],
+    tease: [L('T', 'Ist das ein Ball?', 'Is it a ball?'), L('N', 'Nein, Tom! Ein Ball ist nicht süß.', 'No, Tom! A ball is not sweet.')],
+    win: [L('T', 'Ja! Richtig!', 'Yes! Correct!'), L('N', 'Super gemacht!', 'Well done!')],
+    reveal: [L('N', 'Die Zeit ist um!', 'Time is up!'), L('T', 'Das ist ein Apfel!', 'It is an apple!')],
+    teach: [L('N', 'Der Apfel. Ein roter Apfel.', 'The apple. A red apple.'), R('T', 'Ich esse einen Apfel.', 'I am eating an apple.'), L('N', 'Lecker!', 'Tasty!')],
+  } },
+  { kind: 'game', title: 'Was ist das?', offline: true, game: {
+    answer: { ru: 'der Tee', en: 'tea' }, accept: ['tee', 'der tee', 'ein tee', 'tea'],
+    intro: [L('T', 'Spielzeit! Was ist das?', 'Game time! What is it?'), L('N', 'Hör gut zu.', 'Listen carefully.')],
+    clues: [L('N', 'Er ist heiß.', 'It is hot.'), L('T', 'Er ist schwarz oder grün.', 'It is black or green.'), L('N', 'Man trinkt ihn mit Zitrone oder Zucker.', 'People drink it with lemon or sugar.')],
+    tease: [L('T', 'Ich weiß es! Das ist Kaffee!', 'I know! It is coffee!'), L('N', 'Nein! Kaffee ist nicht grün.', 'No! Coffee is not green.')],
+    win: [L('N', 'Ja! Richtig!', 'Yes! Correct!'), L('T', 'Super! Gut gemacht!', 'Super! Well done!')],
+    reveal: [L('N', 'Die Zeit ist um!', 'Time is up!'), L('T', 'Das ist Tee!', 'It is tea!')],
+    teach: [L('N', 'Tee mit Zitrone.', 'Tea with lemon.'), R('T', 'Ich trinke Tee.', 'I drink tea.'), L('N', 'Und Tom trinkt Kaffee. Immer.', 'And Tom drinks coffee. Always.')],
+  } },
+  { kind: 'game', title: 'Was ist das?', offline: true, game: {
+    answer: { ru: 'die U-Bahn', en: 'subway' }, accept: ['u-bahn', 'ubahn', 'u bahn', 'die u-bahn', 'subway', 'metro', 'underground', 'tube'],
+    intro: [L('N', 'Ein Spiel! Was ist das?', 'A game! What is it?'), L('T', 'Schreib deine Antwort!', 'Write your answer!')],
+    clues: [L('T', 'Sie fährt unter der Erde.', 'It runs under the ground.'), L('N', 'Sie ist ein Zug.', 'It is a train.'), L('T', 'In Berlin ist sie oft gelb.', 'In Berlin it is often yellow.')],
+    tease: [L('T', 'Ist das ein Keller?', 'Is it a basement?'), L('N', 'Nein! Ein Keller fährt nicht.', 'No! A basement does not move.')],
+    win: [L('T', 'Ja! Das ist die U-Bahn!', 'Yes! It is the subway!'), L('N', 'Super gemacht!', 'Well done!')],
+    reveal: [L('N', 'Die Zeit ist um!', 'Time is up!'), L('T', 'Das ist die U-Bahn!', 'It is the subway!')],
+    teach: [L('N', 'Ich fahre mit der U-Bahn.', 'I take the subway.'), R('T', 'Wo ist die U-Bahn?', 'Where is the subway?'), L('N', 'Lena fährt jeden Tag mit der U-Bahn.', 'Lena takes the subway every day.')],
+  } },
+];
+const FILLERS_DE = [
+  [L('T', 'Nina, wo ist das Skript?', 'Nina, where is the script?'), L('N', 'Ich schreibe! Eine Minute.', 'I am writing! One minute.')],
+  [L('N', 'Wir denken nach. Hör so lange Musik.', 'We are thinking. Listen to music meanwhile.')],
+  [L('T', 'Kaffee. Ich brauche Kaffee.', 'Coffee. I need coffee.'), L('N', 'Tom, das ist schon der dritte Kaffee!', 'Tom, that is already the third coffee!')],
+  [L('N', 'Tom, isst du schon wieder Brezeln?', 'Tom, are you eating pretzels again?'), L('T', 'Ja. Brezeln helfen beim Denken.', 'Yes. Pretzels help me think.')],
+  [L('T', 'Bruno wartet auch.', 'Bruno is waiting too.'), R('N', 'Wir warten.', 'We are waiting.')],
+];
+const ACK_DE = {
+  inbox: [L('N', 'Oh! Wir haben eine Frage.', 'Oh! We got a question.'), L('T', 'Super! Wir antworten gleich.', 'Super! We will answer very soon.')],
+  game: [L('T', 'Ein Spiel? Los geht es!', 'A game? Let us go!'), L('N', 'Eine Sekunde, ich denke nach.', 'One second, I am thinking.')],
+  voice: [L('N', 'Oh! Eine Sprachnachricht!', 'Oh! A voice message!'), L('T', 'Wir hören gleich rein.', 'We will listen right now.')],
+  words: [L('N', 'Deine Wörter? Kommen sofort!', 'Your words? Coming up!')],
+  doc: [L('T', 'Dein Text? Wir lesen!', 'Your text? Let us read!')],
+  story: [L('N', 'Okay, die Geschichte!', 'OK, the story!')],
+};
+const BRIDGE_DE = { story: L('N', 'So, zurück zur Geschichte!', 'So, back to the story!'), other: L('T', 'So, weiter geht es!', 'So, let us continue!') };
+const WRONG_DE = [L('T', 'Nein, das ist es nicht!', 'No, not that!'), L('N', 'Hm, nein. Denk noch mal nach!', 'Hmm, no. Think again!')];
+const MUSIC_IN_DE = [[L('N', 'Und jetzt Musik.', 'And now, music.')], [L('T', 'Wir entspannen.', 'Time to chill.')], [L('N', 'Hör zu und sprich nach. Wiederhole FM.', 'Listen and repeat. Wiederhole FM.')]];
+const POINTS_DE = { 3: L('T', 'Plus drei Punkte!', 'Plus three points!'), 2: L('T', 'Plus zwei Punkte!', 'Plus two points!'), 1: L('T', 'Plus ein Punkt!', 'Plus one point!') };
+const NUMW_DE = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
+const ASK_IDEAS_DE = ['How do I order coffee in German?', 'Why is it «das Mädchen»?', 'What is the difference between du and Sie?', 'How do I say I’m tired?'];
+const WORD_IDEAS_DE = ['der Kaffee', 'die U-Bahn', 'der Regen', 'der Freund', 'lecker', 'der Laden'];
+const PHRASE_IDEAS_DE = ['Der Kater trinkt Milch.', 'Hallo! Wie geht es dir?', 'Wo ist mein Fisch?', 'Was kostet das?'];
+const OFF_A2_DE = {
+  past: { kind: 'words', title: 'Wörter: Was hast du gestern gemacht?', offline: true, a2: true, lines: [
+    L('N', 'Tom, was hast du gestern gemacht?', 'Tom, what did you do yesterday?'),
+    L('T', 'Gestern war ich zu Hause. Ich habe geschlafen und Pizza gegessen.', 'Yesterday I was at home. I slept and ate pizza.'),
+    L('N', 'Schon wieder Pizza!', 'Pizza again!'),
+    E('T', 'For the past, use «haben» plus the past participle: «machen» becomes «ich habe gemacht».'),
+    R('T', 'Ich habe geschlafen.', 'I slept.'),
+    L('N', 'Und ich war im Café. Ich habe mit Lena Kaffee getrunken.', 'And I was at a café. I drank coffee with Lena.'),
+    R('N', 'Ich war im Café.', 'I was at a café.'),
+    E('N', 'Verbs of motion take «sein»: «ich bin gegangen», «ich bin gefahren».'),
+    L('T', 'Und was hat Bruno gemacht?', 'And what did Bruno do?'),
+    L('N', 'Bruno hat den ganzen Tag aus dem Fenster geschaut.', 'Bruno looked out the window all day.'),
+    R('T', 'Er hat aus dem Fenster geschaut.', 'He looked out the window.'),
+    L('T', 'Super! Jetzt kennst du das Perfekt.', 'Great! Now you know the Perfekt.'),
+  ] },
+  cases: { kind: 'words', title: 'Wörter: Wo? In Berlin!', offline: true, a2: true, lines: [
+    L('T', 'Nina, wo wohnst du?', 'Nina, where do you live?'),
+    L('N', 'Ich wohne in Berlin. Und du?', 'I live in Berlin. And you?'),
+    L('T', 'Ich wohne in Hamburg.', 'I live in Hamburg.'),
+    E('N', 'For where something is, «in» takes the dative: «der Park» becomes «im Park», «die Küche» becomes «in der Küche».'),
+    R('N', 'Ich bin im Park.', 'I am in the park.'),
+    L('T', 'Lena ist gerade an der Uni.', 'Lena is at the university right now.'),
+    L('N', 'Und Bruno? Er ist in der Küche.', 'And Bruno? He is in the kitchen.'),
+    R('T', 'Der Kater ist in der Küche.', 'The cat is in the kitchen.'),
+    E('T', '«mit» always takes the dative: «mit dem Bus», «mit der U-Bahn», «mit meinem Freund».'),
+    L('N', 'Ich fahre mit dem Fahrrad. Tom fährt mit dem Bus.', 'I ride my bike. Tom takes the bus.'),
+    L('T', 'Das Fahrrad ist zu anstrengend!', 'The bike is too much effort!'),
+    R('N', 'Ich fahre mit dem Bus.', 'I take the bus.'),
+  ] },
+};
+const QUIZ_LINES_DE = {
+  intro: [L('N', 'Quizzeit! Drei Fragen.', 'Quiz time! Three questions.'), E('T', 'Tap your answers in the Game tab.')],
+  3: L('T', 'Drei von drei! Du bist super!', 'Three out of three! You are super!'),
+  2: L('N', 'Zwei von drei. Gut!', 'Two out of three. Good!'),
+  1: L('T', 'Eins von drei. Kein Problem, hör weiter zu!', 'One out of three. No worries, keep listening!'),
+  0: L('N', 'Null von drei. Kein Problem! Wir wiederholen das.', 'Zero out of three. No problem! We will repeat it.'),
+  late: L('N', 'Die Zeit ist um! Antworte später im Tab Spiel.', 'Time is up! Answer later in the Game tab.'),
+};
 
-const OFF = {
+const OFF = DE ? OFF_DE : {
   intro: { kind: 'story', title: 'Повтори́ FM. Нача́ло', offline: true, lines: [
     L('N', 'Приве́т! Вы слу́шаете Повтори́ FM.', 'Hi! You are listening to Povtori FM.'),
     L('T', 'Приве́т, приве́т! Я Тёма.', 'Hey, hey! I am Tyoma.'),
@@ -828,7 +1016,7 @@ const OFF = {
     L('T', 'Спаси́бо! О́чень вку́сно.', 'Thank you! Very tasty.'),
   ] },
 };
-const OFF_GAMES = [
+const OFF_GAMES = DE ? OFF_GAMES_DE : [
   { kind: 'game', title: 'Угада́й, что э́то?', offline: true, game: {
     answer: { ru: 'я́блоко', en: 'apple' }, accept: ['яблоко', 'яблоки', 'apple', 'apples', 'yabloko', 'jabloko'],
     intro: [L('N', 'А тепе́рь игра́!', 'And now, a game!'), L('T', 'Угада́й, что э́то?', 'Guess what it is!'), E('N', 'Type your guess in the Game tab. Russian or English both count.')],
@@ -857,14 +1045,14 @@ const OFF_GAMES = [
     teach: [L('N', 'Я е́ду на метро́.', 'I go by metro.'), R('T', 'Где метро́?', 'Where is the metro?'), L('N', 'Ма́ша е́дет на метро́ ка́ждый день.', 'Masha takes the metro every day.')],
   } },
 ];
-const FILLERS = [
+const FILLERS = DE ? FILLERS_DE : [
   [L('T', 'Ни́ка, где сцена́рий?', 'Nika, where is the script?'), L('N', 'Пишу́! Одну́ мину́точку.', 'Writing it! One little minute.')],
   [L('N', 'Пока́ мы ду́маем, слу́шай му́зыку.', 'While we think, listen to the music.')],
   [L('T', 'Ко́фе. Мне ну́жен ко́фе.', 'Coffee. I need coffee.'), L('N', 'Тёма, э́то уже́ тре́тий ко́фе!', 'Tyoma, that is already the third coffee!')],
   [L('N', 'Тёма, ты опя́ть ешь пельме́ни?', 'Tyoma, are you eating pelmeni again?'), L('T', 'Да. Пельме́ни помога́ют ду́мать.', 'Yes. Pelmeni help me think.')],
   [L('T', 'Бори́с то́же ждёт.', 'Boris is waiting too.'), R('N', 'Мы ждём.', 'We are waiting.')],
 ];
-const ACK = {
+const ACK = DE ? ACK_DE : {
   inbox: [L('N', 'Ой! Нам пришёл вопро́с.', 'Oh! We got a question.'), L('T', 'Су́пер! Отве́тим о́чень ско́ро.', 'Super! We will answer very soon.')],
   game: [L('T', 'Игра́? Дава́й!', 'A game? Let us go!'), L('N', 'Секу́нду, я ду́маю.', 'One second, I am thinking.')],
   voice: [L('N', 'О! Голосово́е сообще́ние!', 'Oh! A voice message!'), L('T', 'Сейча́с послу́шаем.', 'We will listen right now.')],
@@ -872,18 +1060,24 @@ const ACK = {
   doc: [L('T', 'Твой текст? Чита́ем!', 'Your text? Let us read!')],
   story: [L('N', 'Хорошо́, исто́рия!', 'OK, the story!')],
 };
-const BRIDGE = { story: L('N', 'Так, вернёмся к исто́рии!', 'So, back to the story!'), other: L('T', 'Так, продолжа́ем!', 'So, let us continue!') };
-const WRONG = [L('T', 'Нет, не то!', 'No, not that!'), L('N', 'Хм, нет. Ду́май ещё!', 'Hmm, no. Think more!')];
-const MUSIC_IN = [[L('N', 'А тепе́рь му́зыка.', 'And now, music.')], [L('T', 'Отдыха́ем.', 'Time to chill.')], [L('N', 'Слу́шай и повторя́й. Повтори́ FM.', 'Listen and repeat. Povtori FM.')]];
-const POINTS = { 3: L('T', 'Плюс три очка́!', 'Plus three points!'), 2: L('T', 'Плюс два очка́!', 'Plus two points!'), 1: L('T', 'Плюс одно́ очко́!', 'Plus one point!') };
-const NUMW = ['ноль', 'оди́н', 'два', 'три', 'четы́ре', 'пять', 'шесть', 'семь', 'во́семь', 'де́вять', 'де́сять'];
-const ASK_IDEAS = ['How do I order coffee in Russian?', 'Why is ко́фе masculine?', 'What is the difference between ты and вы?', 'How do I say I’m tired?'];
-const WORD_IDEAS = ['ко́фе', 'метро́', 'дождь', 'друг', 'вку́сно', 'магази́н'];
-const PHRASE_IDEAS = ['Кот пьёт молоко́.', 'Приве́т! Как дела́?', 'Где моя́ ры́ба?', 'Ско́лько сто́ит?'];
+const BRIDGE = DE ? BRIDGE_DE : { story: L('N', 'Так, вернёмся к исто́рии!', 'So, back to the story!'), other: L('T', 'Так, продолжа́ем!', 'So, let us continue!') };
+const WRONG = DE ? WRONG_DE : [L('T', 'Нет, не то!', 'No, not that!'), L('N', 'Хм, нет. Ду́май ещё!', 'Hmm, no. Think more!')];
+const MUSIC_IN = DE ? MUSIC_IN_DE : [[L('N', 'А тепе́рь му́зыка.', 'And now, music.')], [L('T', 'Отдыха́ем.', 'Time to chill.')], [L('N', 'Слу́шай и повторя́й. Повтори́ FM.', 'Listen and repeat. Povtori FM.')]];
+const POINTS = DE ? POINTS_DE : { 3: L('T', 'Плюс три очка́!', 'Plus three points!'), 2: L('T', 'Плюс два очка́!', 'Plus two points!'), 1: L('T', 'Плюс одно́ очко́!', 'Plus one point!') };
+const NUMW = DE ? NUMW_DE : ['ноль', 'оди́н', 'два', 'три', 'четы́ре', 'пять', 'шесть', 'семь', 'во́семь', 'де́вять', 'де́сять'];
+const ASK_IDEAS = DE ? ASK_IDEAS_DE : ['How do I order coffee in Russian?', 'Why is ко́фе masculine?', 'What is the difference between ты and вы?', 'How do I say I’m tired?'];
+const WORD_IDEAS = DE ? WORD_IDEAS_DE : ['ко́фе', 'метро́', 'дождь', 'друг', 'вку́сно', 'магази́н'];
+const PHRASE_IDEAS = DE ? PHRASE_IDEAS_DE : ['Кот пьёт молоко́.', 'Приве́т! Как дела́?', 'Где моя́ ры́ба?', 'Ско́лько сто́ит?'];
 
 /* ---------- version and change log ---------- */
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const CHANGES = [
+  { v: '2.4.0', date: '2026-12-07', items: [
+    'German side: the Русский / Deutsch switch at the top turns the radio into Wiederhole FM. Nina and Tom host it in German, with the story of Lena and her cat Bruno in Berlin, German studio tapes, a guessing game, quizzes, dictation with ä, ö, ü and ß buttons, and German AI voices. The German side keeps its own words, story, docs, scores and progress. Switching back finds your Russian side as you left it.',
+    'German course: 12 hand-written lessons from A1 to A2, from Hallo! to the Perfekt, each with a 3-question quiz. Its words join your German word list.',
+    'German writers: Claude, Ollama and the mini AI write German episodes, drills and answers. A check on 153 common nouns drops mini AI lines with the wrong article or a wrong English meaning.',
+    'Longer text: questions, story ideas and new story ideas now take up to 5000 characters, with a counter. The story idea box has room for several lines. Ctrl+Enter sends.',
+  ] },
   { v: '2.3.0', date: '2026-11-21', items: [
     'New look in Red (Crayola) #ED254E and Gunmetal #002A32: a red header band with a diagonal cut and hand-drawn doodles, white cards, a red tuning dial, red action buttons, and Oswald for headings. Dark mode puts the cards on gunmetal.',
     'Stress marks sit right above the letter in the new heading font too.',
@@ -929,7 +1123,7 @@ const CHANGES = [
 ];
 
 /* ---------- A2 tapes, quiz lines, review schedule ---------- */
-const OFF_A2 = {
+const OFF_A2 = DE ? OFF_A2_DE : {
   past: { kind: 'words', title: 'Слова́: что бы́ло вчера́?', offline: true, a2: true, lines: [
     L('N', 'Тёма, что ты де́лал вчера́?', 'Tyoma, what did you do yesterday?'),
     L('T', 'Вчера́ я был до́ма. Я спал и ел пельме́ни.', 'Yesterday I was at home. I slept and ate pelmeni.'),
@@ -960,7 +1154,7 @@ const OFF_A2 = {
     E('N', 'After нет, the word goes into the genitive: вре́мя becomes вре́мени, ко́шка becomes ко́шки.'),
   ] },
 };
-const QUIZ_LINES = {
+const QUIZ_LINES = DE ? QUIZ_LINES_DE : {
   intro: [L('N', 'Виктори́на! Три вопро́са.', 'Quiz time! Three questions.'), E('T', 'Tap your answers in the Game tab.')],
   3: L('T', 'Три из трёх! Ты су́пер!', 'Three out of three! You are super!'),
   2: L('N', 'Два из трёх. Хорошо́!', 'Two out of three. Good!'),
@@ -986,10 +1180,16 @@ const LS = {
   set(k, v) { try { localStorage.setItem('povtori:' + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem('povtori:' + k); } catch (e) {} },
 };
-const SET = Object.assign({ mode: 'talk', speed: 1, enText: true, enVoice: false, stress: true, autoGame: true, gap: 'normal', vN: '', vT: '', vEN: '', vET: '', tab: 'inbox', engine: 'ai', aN: '', aT: '', writer: 'mini', claudeModel: 'claude-opus-5-5', ollamaUrl: 'http://localhost:11434', ollamaModel: 'qwen2.5:7b', level: 'A1', quiz: true, miniChat: 'auto', course: true, courseWords: true }, LS.get('settings', {}) || {});
+const SET = Object.assign({ mode: 'talk', speed: 1, enText: true, enVoice: false, stress: true, autoGame: true, gap: 'normal', vN: '', vT: '', vEN: '', vET: '', tab: 'inbox', engine: 'ai', aN: '', aT: '', writer: 'mini', claudeModel: 'claude-opus-5-5', ollamaUrl: 'http://localhost:11434', ollamaModel: 'qwen2.5:7b', level: 'A1', quiz: true, miniChat: 'auto', course: true, courseWords: true, lang: 'ru' }, LS.get('settings', {}) || {});
 const saveSet = () => LS.set('settings', SET);
+/* questions, story ideas and new story premises: up to 5000 characters each */
+const TEXT_MAX = 5000;
+/* long text in a list: the first n characters, cut at a word */
+const clip = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
 
-const defaultStory = () => ({ id: 'masha', title: 'Ма́ша и Бори́с', premise: 'Masha, a student who just moved to Moscow, lives with Boris, her big ginger cat who loves milk and fish. Small everyday adventures: café, metro, market, weather, friends, food, and the neighbor’s dog.', episode: 0, recaps: [], words: [], requests: [] });
+const defaultStory = () => (DE
+  ? { id: 'lena', title: 'Lena und Bruno', premise: 'Lena, a student who just moved to Berlin, lives with Bruno, her big ginger tomcat who loves milk and fish. Small everyday adventures: café, U-Bahn, market, weather, friends, food, and the neighbor’s dog.', episode: 0, recaps: [], words: [], requests: [] }
+  : { id: 'masha', title: 'Ма́ша и Бори́с', premise: 'Masha, a student who just moved to Moscow, lives with Boris, her big ginger cat who loves milk and fish. Small everyday adventures: café, metro, market, weather, friends, food, and the neighbor’s dog.', episode: 0, recaps: [], words: [], requests: [] });
 const defaultGame = () => ({ score: 0, rounds: 0, streak: 0, best: 0, history: [], used: [] });
 const defaultProgress = () => ({ days: {}, best: 0, perfect: 0 });
 const defaultCourse = () => ({ done: {}, quiz: {} });
@@ -1009,20 +1209,20 @@ const Store = {
       this.db = db; this.uid = id; this.mode = 'db';
     } catch (e) { this.mode = 'local'; }
   },
-  ref(k) { return this.db.collection('data/users/' + this.uid).doc(k); },
+  ref(k) { return this.db.collection('data/users/' + this.uid).doc(DK(k)); },
   async load(k, d) {
-    const local = LS.get(k, undefined);
+    const local = LS.get(DK(k), undefined);
     if (this.mode === 'db') {
       try {
         const snap = await withTimeout(this.ref(k).get(), 8000);
-        if (snap && snap.exists) { const body = snap.data(); if (body && body.v !== undefined) { LS.set(k, body.v); return body.v; } }
+        if (snap && snap.exists) { const body = snap.data(); if (body && body.v !== undefined) { LS.set(DK(k), body.v); return body.v; } }
         else if (local !== undefined) this.save(k, local);
       } catch (e) {}
     }
     return local !== undefined ? local : d;
   },
   save(k, v) {
-    LS.set(k, v);
+    LS.set(DK(k), v);
     if (this.mode !== 'db') return;
     this.pend[k] = v;
     clearTimeout(this.timers[k]);
@@ -1040,20 +1240,20 @@ const Store = {
       if (c === 'quota_exceeded') UI.toast('Your saved data is full. Remove a doc to save more.');
     } finally { this.busy[k] = false; }
   },
-  async remove(k) { LS.del(k); delete this.pend[k]; if (this.mode === 'db') { try { await this.ref(k).delete(); } catch (e) {} } },
+  async remove(k) { LS.del(DK(k)); delete this.pend[k]; if (this.mode === 'db') { try { await this.ref(k).delete(); } catch (e) {} } },
 };
 
 /* ---------- Russian text: stress, words, scripts ---------- */
 const isCyr = (s) => /[Ѐ-ӿ]/.test(s || '');
 const prepRaw = (raw) => String(raw ?? '').replace(/̀/g, '́').normalize('NFC').replace(/́{2,}/g, '́');
 const stripStress = (s) => prepRaw(s).replace(/́/g, '');
-const syllables = (s) => (stripStress(s).match(/[аеёиоуыэюяaeiouy]/gi) || []).length;
+const syllables = (s) => (stripStress(s).match(DE ? /[aeiouyäöü]+/gi : /[аеёиоуыэюяaeiouy]/gi) || []).length;
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/[^\p{L}\p{N}\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
 let mineStems = [];
 function rebuildMine() {
   mineStems = [];
   for (const w of DATA.vocab) {
-    const src = isCyr(w.term) ? w.term : (w.ru || '');
+    const src = w.ru || (isTL(w.term) ? w.term : '');
     for (const part of norm(src).split(' ')) if (part.length >= 3) mineStems.push(part.length > 4 ? part.slice(0, part.length - 2) : part);
   }
 }
@@ -1068,7 +1268,7 @@ const srs = (w) => { if (!Number.isFinite(w.stage)) w.stage = 0; if (!Number.isF
 const isDue = (w) => srs(w).due <= Date.now();
 const isKnown = (w) => srs(w).stage >= KNOWN_STAGE;
 function stemsOf(w) {
-  const src = isCyr(w.term) ? w.term : (w.ru || '');
+  const src = w.ru || (isTL(w.term) ? w.term : '');
   return norm(stripStress(src)).split(' ').filter((p) => p.length >= 3).map((p) => (p.length > 4 ? p.slice(0, p.length - 2) : p));
 }
 function hitsText(w, text) { const st = stemsOf(w); return st.length > 0 && st.every((s) => (' ' + text).includes(' ' + s)); }
@@ -1103,10 +1303,12 @@ function renderRu(raw, opt = {}) {
   return { html, plain };
 }
 function renderMixed(text) {
-  const parts = String(text || '').split(/([Ѐ-ӿ][Ѐ-ӿ́-]*(?:\s+[Ѐ-ӿ][Ѐ-ӿ́-]*)*)/);
-  return parts.map((p, i) => (i % 2 ? '<span lang="ru">' + renderRu(p, { words: false }).html + '</span>' : esc(p))).join('');
+  const parts = String(text || '').split(DE ? /(«[^»]*»)/ : /([Ѐ-ӿ][Ѐ-ӿ́-]*(?:\s+[Ѐ-ӿ][Ѐ-ӿ́-]*)*)/);
+  return parts.map((p, i) => (i % 2 ? '<span lang="' + TL.code + '">' + renderRu(p, { words: false }).html + '</span>' : esc(p))).join('');
 }
 function splitScripts(text) {
+  /* German and English share an alphabet, so on the German side the German parts of an English line sit in «guillemets» */
+  if (DE) return String(text || '').split(/(«[^»]*»)/).map((p, i) => ({ lang: i % 2 ? 'ru' : 'en', text: p.replace(/[«»]/g, '').trim() })).filter((r) => /[\p{L}\p{N}]/u.test(r.text));
   const runs = [];
   let cur = null;
   for (const ch of stripStress(text)) {
@@ -1118,7 +1320,7 @@ function splitScripts(text) {
   if (cur) runs.push(cur);
   return runs.map((r) => ({ lang: r.lang, text: r.text.trim() })).filter((r) => /[\p{L}\p{N}]/u.test(r.text));
 }
-const ttsRu = (plain) => String(plain || '').replace(/\bFM\b/g, 'эф-эм');
+const ttsRu = (plain) => (DE ? String(plain || '') : String(plain || '').replace(/\bFM\b/g, 'эф-эм'));
 const ruRate = (slow) => clamp((slow ? 0.64 : 0.88) * SET.speed, 0.45, 1.4);
 const enRate = () => clamp(0.4 + SET.speed * 0.6, 0.75, 1.2);
 
@@ -1140,16 +1342,16 @@ const Voice = {
     try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
     if (!vs.length) return;
     this.all = vs;
-    this.ru = vs.filter((v) => /^ru([-_]|$)/i.test(v.lang || ''));
+    this.ru = vs.filter((v) => (DE ? /^de([-_]|$)/i : /^ru([-_]|$)/i).test(v.lang || ''));
     this.en = vs.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
-    Dbg.info('Device voices: ' + this.ru.length + ' Russian, ' + this.en.length + ' English, ' + vs.length + ' total');
+    Dbg.info('Device voices: ' + this.ru.length + ' ' + TL.name + ', ' + this.en.length + ' English, ' + vs.length + ' total');
     this.pick(); UI.voiceSelects(); UI.voiceNotice();
   },
   score(v) { const n = v.name || ''; return (/natural|neural|premium|enhanced|wavenet/i.test(n) ? 6 : 0) + (/google/i.test(n) ? 3 : 0) + (/online/i.test(n) ? 1 : 0) + (v.localService ? 0.5 : 0); },
   sorted(list) { return list.slice().sort((a, b) => this.score(b) - this.score(a)); },
   pick() {
-    const F_RU = /svetlana|dariya|daria|milena|irina|katya|katerina|ekaterina|alena|alyona|anna|elena|tatyana|polina|google|female|женск/i;
-    const M_RU = /dmitry|dmitri|yuri|yury|pavel|maxim|ivan|nikolai|\bmale\b|мужск/i;
+    const F_RU = DE ? /hedda|katja|anna|petra|marlene|vicki|helena|amala|seraphina|louisa|gisela|tanja|ingrid|google|female|weiblich/i : /svetlana|dariya|daria|milena|irina|katya|katerina|ekaterina|alena|alyona|anna|elena|tatyana|polina|google|female|женск/i;
+    const M_RU = DE ? /stefan|markus|conrad|hans|yannick|killian|florian|jonas|ralf|bernd|\bmale\b|männlich/i : /dmitry|dmitri|yuri|yury|pavel|maxim|ivan|nikolai|\bmale\b|мужск/i;
     const F_EN = /samantha|karen|moira|tessa|serena|victoria|allison|ava|susan|zira|aria|jenny|sonia|libby|natasha|emma|michelle|female|google us english|google uk english female/i;
     const M_EN = /daniel|alex\b|fred|aaron|arthur|oliver|david|mark|guy|davis|ryan|eric|andrew|christopher|google uk english male|\bmale\b/i;
     const byKey = (list, key) => (key ? list.find((v) => (v.voiceURI || v.name) === key) : null) || null;
@@ -1184,7 +1386,7 @@ const Voice = {
     const voice = lang === 'ru' ? this.sel[who === 'T' ? 'T' : 'N'] : this.sel[who === 'T' ? 'ET' : 'EN'];
     await new Promise((resolve, reject) => {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = (voice && voice.lang) || (lang === 'ru' ? 'ru-RU' : 'en-US');
+      u.lang = (voice && voice.lang) || (lang === 'ru' ? TL.bcp : 'en-US');
       if (voice) u.voice = voice;
       u.rate = rate; u.pitch = opt.pitch ?? this.pitch(who, lang); u.volume = opt.volume ?? 1;
       let done = false, wd = 0, ka = 0;
@@ -1655,6 +1857,7 @@ const AIV = {
     return out.length ? out : (/[\p{L}\p{N}]/u.test(text) ? [{ text: text.trim(), start: 0 }] : []);
   },
   request(text, lang, who, slow, urgent) {
+    if (lang === 'ru') lang = TL.code;
     const sid = who === 'T' ? this.map.T : this.map.N, speed = this.speedFor(lang, slow), key = sid + '|' + lang + '|' + speed + '|' + text;
     let e = this.cache.get(key);
     if (e) {
@@ -1802,7 +2005,7 @@ const ackItems = (kind) => (ACK[kind] || []).map((l) => Object.assign(mkLine(l, 
 /* ---------- story bookkeeping ---------- */
 function storyPending() {
   const id = DATA.story.id, segs = [];
-  const add = (s) => { if (s && s.kind === 'story' && s.meta && s.meta.episode && (s.meta.storyId || 'masha') === id && !segs.includes(s)) segs.push(s); };
+  const add = (s) => { if (s && s.kind === 'story' && s.meta && s.meta.episode && (s.meta.storyId || TL.storyId) === id && !segs.includes(s)) segs.push(s); };
   D.ready.forEach(add); D.queue.forEach((it) => add(it.seg)); add(D.curSeg);
   return segs;
 }
@@ -1819,7 +2022,7 @@ function mergeWords(target, words) {
 }
 function finishSeg(seg) {
   const m = seg.meta || {};
-  if (seg.kind === 'story' && m.episode && (m.storyId || 'masha') === DATA.story.id) {
+  if (seg.kind === 'story' && m.episode && (m.storyId || TL.storyId) === DATA.story.id) {
     const st = DATA.story;
     st.episode = Math.max(st.episode, m.episode);
     if (m.recap) { st.recaps = st.recaps.filter((r) => r.n !== m.episode); st.recaps.push({ n: m.episode, title: seg.title, recap: m.recap }); st.recaps = st.recaps.slice(-30); }
@@ -1863,10 +2066,10 @@ const D = {
   },
   toggle() { if (S.playing) this.pause(); else this.play(); },
   opening() {
-    const first = !LS.get('introDone', false);
+    const first = !LS.get(DK('introDone'), false);
     this.queue.push(...itemsFor(cloneSeg(first ? OFF.intro : OFF.welcome)));
-    LS.set('introDone', true);
-    if (DATA.story.id === 'masha' && DATA.story.episode === 0 && !Course.on()) this.ready.push(cloneSeg(OFF.ep1));
+    LS.set(DK('introDone'), true);
+    if (DATA.story.id === TL.storyId && DATA.story.episode === 0 && !Course.on()) this.ready.push(cloneSeg(OFF.ep1));
   },
   insertNow(items, ackTag) {
     if (ackTag) this.queue = this.queue.filter((it) => it.ack !== ackTag);
@@ -1935,7 +2138,7 @@ const D = {
     this.offIdx++;
     if (DATA.archive.length && this.offIdx % 2 === 0) {
       const a = DATA.archive[Math.floor(Math.random() * Math.min(6, DATA.archive.length))];
-      return { kind: a.kind, title: 'Повто́р · ' + a.title, lines: a.lines, rerun: true, offline: true };
+      return { kind: a.kind, title: T2('Повто́р · ', 'Wiederholung · ') + a.title, lines: a.lines, rerun: true, offline: true };
     }
     const lib = isA2() ? [OFF_A2.past, OFF_GAMES[0], OFF_A2.cases, OFF_GAMES[1], OFF.cafe, OFF_GAMES[2]] : [OFF.count, OFF_GAMES[0], OFF.cafe, OFF_GAMES[1], OFF_GAMES[2]];
     return cloneSeg(lib[this.offIdx % lib.length]);
@@ -2052,12 +2255,38 @@ LINES
 - Add "repeat":true to 2 to 4 short lines (2 to 6 words) the listener should say out loud. The app plays the line, pauses for the listener, then plays it again slowly.
 - English-only line for a quick explanation: {"who":"T","lang":"en","en":"Quick tip: ко́фе is masculine."}. At most one line in five, under 25 words.
 - Alternate hosts naturally. Each line under 90 characters.`;
+const SHOW_RULES_DE = `You write scripts for "Wiederhole FM", an endless radio show for {{AUDIENCE}}. Text-to-speech reads every line aloud, so write only spoken words: no stage directions, no emojis, no markdown, no dashes.
+
+HOSTS
+- "N" is Nina: bright, curious, female.
+- "T" is Tom: chill, funny, male, loves food and cats.
+They are Gen Z friends with warm, quick banter and say du to each other and to the listener. Light modern slang (krass, cool, safe) is fine now and then, with a quick explanation.
+
+GERMAN
+{{LEVEL}}
+- Write numbers as words.
+- Standard German spelling with ä, ö, ü and ß. Capitalize every noun. Teach nouns with their article (der Hund, die Katze, das Brot).
+- Recycle words. Repetition is the method.
+
+LINES
+- German line: {"who":"N","de":"Hallo! Wie geht es dir?","en":"Hi! How are you?"} with a natural English translation in "en".
+- Add "repeat":true to 2 to 4 short lines (2 to 6 words) the listener should say out loud. The app plays the line, pauses for the listener, then plays it again slowly.
+- English-only line for a quick explanation: {"who":"T","lang":"en","en":"Quick tip: «das Mädchen» is neuter."}. Put every German word inside an English line in «guillemets», so the app reads it with the German voice. At most one line in five, under 25 words.
+- Alternate hosts naturally. Each line under 90 characters.`;
+const LEVEL_RULES_DE = {
+  A1: '- Strict A1: mostly present tense, sentences of 3 to 8 words, very common words, du for friends and Sie only when a scene needs it, idioms only if explained.',
+  A2: '- CEFR A2: the listener knows the A1 basics. Use present tense, the Perfekt (ich habe gekauft, ich bin gegangen), war and hatte, and now and then the future with werden. Use the accusative and dative in common phrases (mit dem Bus, in der Küche, ich gebe dir das Buch) and common separable verbs (aufstehen, einkaufen). Sentences of 4 to 12 words. When a new form shows up, explain it in one short English line.',
+};
+/* prompt pieces that differ between the Russian and the German side */
+const PR = DE
+  ? { lang: 'German', f: 'de', ep: 'Folge', words: 'Wörter', doc: 'Text', ask: 'Frage', game: 'Was ist das?', hello: 'Hallo', askOpen: 'Wir haben eine Hörerfrage!', N: 'Nina', T: 'Tom', stressWord: 'German word with its article for nouns', stressNote: 'German', used: ['apfel', 'tee', 'u-bahn'], quizEx: 'Where does Lena go?', okLine: '{"who":"N","de":"Super!","en":"Great!"}' }
+  : { lang: 'Russian', f: 'ru', ep: 'Эпизо́д', words: 'Слова́', doc: 'Текст', ask: 'Вопро́с', game: 'Угада́й, что э́то?', hello: 'Привет', askOpen: 'У нас вопро́с от слу́шателя!', N: 'Ника', T: 'Тёма', stressWord: 'word with stress', stressNote: 'Russian with stress', used: ['яблоко', 'чай', 'метро'], quizEx: 'Where does Masha go?', okLine: '{"who":"N","ru":"Молоде́ц!","en":"Well done!"}' };
 const LEVEL_RULES = {
   A1: '- Strict A1: mostly present tense, sentences of 3 to 8 words, very common words, no participles, idioms only if explained.',
   A2: '- CEFR A2: the listener knows the A1 basics. Use present and past tense (был, была́, пошла́, купи́л) and the future with бу́ду, and use all six cases in common phrases (в магази́не, у меня́ нет вре́мени, с дру́гом, к ба́бушке, о рабо́те). Sentences of 4 to 12 words, everyday verbs of motion (идти́ and ходи́ть, е́хать and е́здить), no participles. When a new form shows up, explain it in one short English line.',
 };
 const isA2 = () => SET.level === 'A2';
-const showRules = () => SHOW_RULES.replace('{{AUDIENCE}}', isA2() ? 'beginners learning Russian at CEFR A2 (they know the A1 basics)' : 'absolute beginners learning Russian (CEFR A1)').replace('{{LEVEL}}', LEVEL_RULES[isA2() ? 'A2' : 'A1']);
+const showRules = () => (DE ? SHOW_RULES_DE : SHOW_RULES).replace('{{AUDIENCE}}', isA2() ? 'beginners learning ' + PR.lang + ' at CEFR A2 (they know the A1 basics)' : 'absolute beginners learning ' + PR.lang + ' (CEFR A1)').replace('{{LEVEL}}', (DE ? LEVEL_RULES_DE : LEVEL_RULES)[isA2() ? 'A2' : 'A1']);
 
 const lenFor = (kind) => {
   const talk = { story: '16 to 22', words: '14 to 18', doc: '14 to 18', inbox: '20 to 28' };
@@ -2101,25 +2330,25 @@ ${p.requests && p.requests.length ? 'Listener ideas to include in this episode: 
 ${st.words.length ? 'Words from earlier episodes to recycle: ' + st.words.slice(-16).map((w) => stripStress(w.ru)).join(', ') : ''}
 ${ctxBlock()}
 
-Shape: a quick hello or bridge (vary it, not always Привет), a one or two line recap in Russian, then the new scene told by both hosts with a little dialogue, 2 to 4 repeat lines, and a tiny cliffhanger or a question for the listener at the end.
+Shape: a quick hello or bridge (vary it, not always ${PR.hello}), a one or two line recap in ${PR.lang}, then the new scene told by both hosts with a little dialogue, 2 to 4 repeat lines, and a tiny cliffhanger or a question for the listener at the end.
 Length: ${lenFor('story')} lines.
-Quiz: after the episode the listener answers 3 multiple-choice questions about what happened in it. Write them in "quiz": each has a short English question, 3 short options (English, or simple Russian with stress marks), and "answer", the index of the right option. Only one option may be right, and the answer must be clear from this episode.
+Quiz: after the episode the listener answers 3 multiple-choice questions about what happened in it. Write them in "quiz": each has a short English question, 3 short options (English, or simple ${DE ? 'German' : 'Russian with stress marks'}), and "answer", the index of the right option. Only one option may be right, and the answer must be clear from this episode.
 
 Reply with only JSON:
-{"title":"Эпизо́д ${p.n}. <short Russian title>",${p.n === 1 ? '"storyTitle":"<short Russian story title with stress marks>",' : ''}"lines":[...],"recap":"one English sentence: what happened in this episode","newWords":[{"ru":"word with stress","en":"meaning"}],"used":["listener words you used, exactly as listed"],"quiz":[{"q":"Where does Masha go?","options":["to the market","to the metro","to the park"],"answer":1}]}`;
+{"title":"${PR.ep} ${p.n}. <short ${PR.lang} title>",${p.n === 1 ? '"storyTitle":"<short ' + PR.lang + ' story title' + (DE ? '' : ' with stress marks') + '>",' : ''}"lines":[...],"recap":"one English sentence: what happened in this episode","newWords":[{"${PR.f}":"${PR.stressWord}","en":"meaning"}],"used":["listener words you used, exactly as listed"],"quiz":[{"q":"${PR.quizEx}","options":["to the market","to the ${DE ? 'subway' : 'metro'}","to the park"],"answer":1}]}`;
   },
   words() {
     const mine = DATA.vocab.length >= 2;
     const list = mine ? vocabList(10) : DATA.story.words.slice(-12).map((w) => stripStress(w.ru) + ' (' + w.en + ')');
     return `${showRules()}
 
-TASK: A "Слова́" word workout. ${mine ? "Drill the listener's own words" : 'Review words from recent story episodes'}: ${list.join('; ')}.
-Pick 3 or 4: every word marked [DUE] first, then the ones heard least. For each: say it clearly, give the meaning, two very short example sentences (link them to the story characters when you can), and one repeat line. If a word was given in English, teach the Russian word for it. End with a fast review of all of them.
+TASK: A "${PR.words}" word workout. ${mine ? "Drill the listener's own words" : 'Review words from recent story episodes'}: ${list.join('; ')}.
+Pick 3 or 4: every word marked [DUE] first, then the ones heard least. For each: say it clearly, give the meaning, two very short example sentences (link them to the story characters when you can), and one repeat line. If a word was given in English, teach the ${PR.lang} word for it. End with a fast review of all of them.
 ${ctxBlock()}
 Length: ${lenFor('words')} lines.
 
 Reply with only JSON:
-{"title":"Слова́: <short Russian title>","lines":[...],"used":["words you drilled, exactly as listed"],"gloss":[{"term":"as listed","ru":"Russian with stress","en":"English"}]}`;
+{"title":"${PR.words}: <short ${PR.lang} title>","lines":[...],"used":["words you drilled, exactly as listed"],"gloss":[{"term":"as listed","${PR.f}":"${PR.stressNote}","en":"English"}]}`;
   },
   doc(p) {
     return `${showRules()}
@@ -2128,12 +2357,12 @@ TASK: Teach from the listener's own document "${p.name}" (part ${p.part} of abou
 """
 ${p.excerpt}
 """
-Pick 3 to 5 useful words or phrases from it at ${isA2() ? 'A2' : 'A1'} level. If the text is advanced, simplify. If it is in English, teach how to say its key ideas in simple Russian. Explain, give short examples, add repeat lines, and end with one quick question for the listener with its answer.
+Pick 3 to 5 useful words or phrases from it at ${isA2() ? 'A2' : 'A1'} level. If the text is advanced, simplify. If it is in English, teach how to say its key ideas in simple ${PR.lang}. Explain, give short examples, add repeat lines, and end with one quick question for the listener with its answer.
 ${ctxBlock()}
 Length: ${lenFor('doc')} lines.
 
 Reply with only JSON:
-{"title":"Текст: <short Russian title>","lines":[...],"newWords":[{"ru":"...","en":"..."}]}`;
+{"title":"${PR.doc}: <short ${PR.lang} title>","lines":[...],"newWords":[{"${PR.f}":"...","en":"..."}]}`;
   },
   inbox(p) {
     return `${showRules()}
@@ -2142,33 +2371,33 @@ TASK: A listener sent this question to the studio:
 """
 ${p.q}
 """
-Open with excitement (У нас вопро́с от слу́шателя!), read the question in an English line, then go deep: a clear answer, 4 to 6 short Russian example sentences with repeat lines, one common mistake, and a mini quiz with its answer. Here English lines may be up to one in three, still short. If the question is not about Russian, answer it briefly and kindly, then teach a few related Russian words.
+Open with excitement (${PR.askOpen}), read the question in an English line (sum it up if it is long), then go deep: a clear answer, 4 to 6 short ${PR.lang} example sentences with repeat lines, one common mistake, and a mini quiz with its answer. Here English lines may be up to one in three, still short. If the question is not about ${PR.lang}, answer it briefly and kindly, then teach a few related ${PR.lang} words.
 ${ctxBlock()}
 Length: ${lenFor('inbox')} lines.
 
 Reply with only JSON:
-{"title":"Вопро́с: <short Russian title>","lines":[...],"takeaway":"one or two English sentences with the key answer and one Russian example"}`;
+{"title":"${PR.ask}: <short ${PR.lang} title>","lines":[...],"takeaway":"one or two English sentences with the key answer and one ${PR.lang} example"}`;
   },
   game() {
-    const used = Array.from(new Set(DATA.game.used.concat(['яблоко', 'чай', 'метро']))).slice(-40);
+    const used = Array.from(new Set(DATA.game.used.concat(PR.used))).slice(-40);
     return `${showRules()}
 
-TASK: Run the game "Угада́й, что э́то?" (Guess what it is). Choose one concrete everyday noun an A1 learner knows or should learn (food, animals, objects, places, transport, clothes, weather). Do not use any of: ${used.join(', ')}.
-- intro: 2 lines inviting the listener to guess. They type guesses in Russian or English.
+TASK: Run the game "${PR.game}" (Guess what it is). Choose one concrete everyday noun an A1 learner knows or should learn (food, animals, objects, places, transport, clothes, weather). Do not use any of: ${used.join(', ')}.
+- intro: 2 lines inviting the listener to guess. They type guesses in ${PR.lang} or English.
 - clues: exactly 3 lines, from vague to easy.
-- tease: 2 lines: Тёма makes a funny wrong guess and Ника says why it is wrong.
+- tease: 2 lines: ${PR.T} makes a funny wrong guess and ${PR.N} says why it is wrong.
 - win: 2 lines celebrating that the listener got it.
 - reveal: 2 lines saying time is up and naming the answer.
 - teach: 3 lines teaching the word, with one repeat line.
 Never say the answer, its root, or its English word in intro, clues or tease, and keep their "en" translations free of it too.
-- accept: every guess that should count: the Russian word without stress marks, common synonyms and forms, English translations, Latin transliterations.
+- accept: every guess that should count: ${DE ? 'the German word with and without its article, its plural, common synonyms, English translations' : 'the Russian word without stress marks, common synonyms and forms, English translations, Latin transliterations'}.
 
 Reply with only JSON:
-{"title":"Угада́й, что э́то?","answer":{"ru":"word with stress","en":"English"},"accept":["..."],"intro":[...],"clues":[...],"tease":[...],"win":[...],"reveal":[...],"teach":[...]}`;
+{"title":"${PR.game}","answer":{"${PR.f}":"${DE ? 'German noun with its article' : 'word with stress'}","en":"English"},"accept":["..."],"intro":[...],"clues":[...],"tease":[...],"win":[...],"reveal":[...],"teach":[...]}`;
   },
   voice(target, m, base) {
     const end = m.finalSt > 0.8 ? 'rises' : m.finalSt < -0.8 ? 'falls' : 'stays level';
-    return `You are Ника (N, female) and Тёма (T, male), hosts of Povtori FM, a Russian radio show for A1 beginners. A listener sent a voice message trying to say: "${target || '(no phrase given)'}".
+    return `You are ${PR.N} (N, female) and ${PR.T} (T, male), hosts of ${DE ? 'Wiederhole FM, a German' : 'Povtori FM, a Russian'} radio show for A1 beginners. A listener sent a voice message trying to say: "${target || '(no phrase given)'}".
 ${m.words ? 'The app measured the audio and ran the browser speech recognizer on it:' : 'The app measured the audio. It cannot recognize words, only these sound features:'}${m.words ? '\n- speech recognizer heard: "' + m.words.heard + '" (' + m.words.pct + '% of the phrase words matched)' : ''}
 - speech length ${m.speechSec.toFixed(1)} s, pauses inside: ${m.pauses} (longest ${m.longestPause.toFixed(1)} s)
 - syllables heard: about ${m.syl}${m.expected ? ', the phrase has ' + m.expected : ''}
@@ -2177,58 +2406,61 @@ ${m.words ? 'The app measured the audio and ran the browser speech recognizer on
 - clarity: speech is ${Math.round(m.snr)} dB above the background
 ${m.stress.length ? '- stress check (rough): ' + m.stress.map((s) => s.word + ': strongest syllable ' + s.got + ' of ' + s.n + ', expected ' + s.expected).join('; ') : ''}
 The app's score: ${base.total}/10 (completeness ${base.comp}, pace ${base.pace}, flow ${base.flow}, melody ${base.mel}, clarity ${base.clar}).
-Write the hosts' on-air reaction in 4 to 6 lines. Warm, funny, honest. Mix simple A1 Russian lines (stress marks with U+0301 on words of two or more syllables) with short English lines that give 1 or 2 concrete tips based on the numbers. ${m.words ? 'Only mention words the recognizer reported, and never claim you heard individual sounds.' : 'Never claim you heard specific sounds or words.'} Keep the score within 1 of the app's score.
-Line format: {"who":"N","ru":"Молоде́ц!","en":"Well done!"} or {"who":"T","lang":"en","en":"Tip text"}.
-Reply with only JSON: {"score":7,"badge":"short Russian title with stress marks","badgeEn":"English","targetEn":"English meaning of the phrase","lines":[...],"tips":["short tip","short tip"]}`;
+Write the hosts' on-air reaction in 4 to 6 lines. Warm, funny, honest. Mix simple A1 ${DE ? 'German lines' : 'Russian lines (stress marks with U+0301 on words of two or more syllables)'} with short English lines that give 1 or 2 concrete tips based on the numbers. ${m.words ? 'Only mention words the recognizer reported, and never claim you heard individual sounds.' : 'Never claim you heard specific sounds or words.'} Keep the score within 1 of the app's score.
+Line format: ${PR.okLine} or {"who":"T","lang":"en","en":"Tip text"}.
+Reply with only JSON: {"score":7,"badge":"short ${DE ? 'German title' : 'Russian title with stress marks'}","badgeEn":"English","targetEn":"English meaning of the phrase","lines":[...],"tips":["short tip","short tip"]}`;
   },
   fill(items) {
+    if (DE) return `A beginner added these items to their German word list. Some are German words, some are English words they want in German. For each, give the German (dictionary form, nouns with their article: der Hund) and a short English meaning.
+Items: ${JSON.stringify(items.map((i) => i.term))}
+Reply with only a JSON array: [{"term":"exactly as given","de":"...","en":"..."}]`;
     return `A beginner added these items to their Russian word list. For each, give the Russian (dictionary form, stress mark U+0301 right after the stressed vowel in words of two or more syllables) and a short English meaning.
 Items: ${JSON.stringify(items.map((i) => i.term))}
 Reply with only a JSON array: [{"term":"exactly as given","ru":"...","en":"..."}]`;
   },
   image() {
-    return `The image is a photo or screenshot of Russian learning material a beginner uploaded (textbook page, worksheet, class notes, a menu, a sign). Transcribe the useful text: Russian exactly as written, plus any English. Then list up to 15 key words with meanings.
-Reply with only JSON: {"title":"short English title","text":"the transcription, at most 3000 characters","words":[{"ru":"...","en":"..."}]}`;
+    return `The image is a photo or screenshot of ${PR.lang} learning material a beginner uploaded (textbook page, worksheet, class notes, a menu, a sign). Transcribe the useful text: ${PR.lang} exactly as written, plus any English. Then list up to 15 key words with meanings.
+Reply with only JSON: {"title":"short English title","text":"the transcription, at most 3000 characters","words":[{"${PR.f}":"...","en":"..."}]}`;
   },
 };
 function cleanLine(l) {
   if (!l || typeof l !== 'object') return null;
   const w = String(l.who || '').trim().toUpperCase();
-  const who = /^(N|Н|NIKA|НИКА)/.test(w) ? 'N' : /^(T|Т|TYOMA|ТЁМА|ТЕМА)/.test(w) ? 'T' : (Math.random() < 0.5 ? 'N' : 'T');
+  const who = /^(N|Н|NIKA|НИКА|NINA)/.test(w) ? 'N' : /^(T|Т|TYOMA|ТЁМА|ТЕМА|TOM)/.test(w) ? 'T' : (Math.random() < 0.5 ? 'N' : 'T');
   const lang = l.lang === 'en' ? 'en' : 'ru';
-  const ru = str(l.ru, 240), en = str(l.en, 320);
+  const ru = str(l.ru || l.de, 240), en = str(l.en, 320);
   if (lang === 'ru' && !ru) return en ? { who, lang: 'en', en } : null;
   if (lang === 'en' && !en) return null;
   return { who, lang, ru: lang === 'ru' ? ru : '', en, repeat: !!l.repeat && lang === 'ru' && ru.length < 90 };
 }
 const cleanLines = (arr, max = 40) => (Array.isArray(arr) ? arr : []).map(cleanLine).filter(Boolean).slice(0, max);
-const cleanWords = (arr) => (Array.isArray(arr) ? arr : []).map((w) => ({ ru: str(w && w.ru, 60), en: str(w && w.en, 80) })).filter((w) => w.ru).slice(0, 20);
+const cleanWords = (arr) => (Array.isArray(arr) ? arr : []).map((w) => ({ ru: str(w && (w.ru || w.de), 60), en: str(w && w.en, 80) })).filter((w) => w.ru).slice(0, 20);
 const Parse = {
   story(d, p) {
     const lines = cleanLines(d && d.lines); if (lines.length < 4) return null;
-    return { kind: 'story', title: str(d.title, 90) || 'Эпизо́д ' + p.n, lines, quiz: Quiz.clean(d.quiz), meta: { episode: p.n, storyId: p.storyId, recap: str(d.recap, 400), newWords: cleanWords(d.newWords), used: strs(d.used), consumed: p.requests || [], storyTitle: str(d.storyTitle, 60) } };
+    return { kind: 'story', title: str(d.title, 90) || PR.ep + ' ' + p.n, lines, quiz: Quiz.clean(d.quiz), meta: { episode: p.n, storyId: p.storyId, recap: str(d.recap, 400), newWords: cleanWords(d.newWords), used: strs(d.used), consumed: p.requests || [], storyTitle: str(d.storyTitle, 60) } };
   },
   words(d) {
     const lines = cleanLines(d && d.lines); if (lines.length < 4) return null;
-    const gloss = (Array.isArray(d.gloss) ? d.gloss : []).map((g) => ({ term: str(g && g.term, 60), ru: str(g && g.ru, 60), en: str(g && g.en, 80) })).filter((g) => g.term);
-    return { kind: 'words', title: str(d.title, 90) || 'Слова́', lines, meta: { used: strs(d.used), gloss } };
+    const gloss = (Array.isArray(d.gloss) ? d.gloss : []).map((g) => ({ term: str(g && g.term, 60), ru: str(g && (g.ru || g.de), 60), en: str(g && g.en, 80) })).filter((g) => g.term);
+    return { kind: 'words', title: str(d.title, 90) || PR.words, lines, meta: { used: strs(d.used), gloss } };
   },
   doc(d, p) {
     const lines = cleanLines(d && d.lines); if (lines.length < 4) return null;
-    return { kind: 'doc', title: str(d.title, 90) || 'Текст', lines, meta: { docId: p.docId, newWords: cleanWords(d.newWords) } };
+    return { kind: 'doc', title: str(d.title, 90) || PR.doc, lines, meta: { docId: p.docId, newWords: cleanWords(d.newWords) } };
   },
   inbox(d, p) {
     const lines = cleanLines(d && d.lines, 44); if (lines.length < 4) return null;
-    return { kind: 'inbox', title: str(d.title, 90) || 'Вопро́с', lines, meta: { qid: p.qid, takeaway: str(d.takeaway, 400) } };
+    return { kind: 'inbox', title: str(d.title, 90) || PR.ask, lines, meta: { qid: p.qid, takeaway: str(d.takeaway, 400) } };
   },
   game(d) {
     if (!d || typeof d !== 'object') return null;
-    const ans = d.answer || {}, ru = str(ans.ru, 40), en = str(ans.en, 40);
+    const ans = d.answer || {}, ru = str(ans.ru || ans.de, 40), en = str(ans.en, 40);
     const clues = cleanLines(d.clues, 3);
     if (!ru || clues.length < 2) return null;
     const accept = Array.from(new Set(strs(d.accept).concat([stripStress(ru), en]).map((a) => norm(stripStress(a))).filter(Boolean))).slice(0, 30);
     const reveal = cleanLines(d.reveal, 3);
-    return { kind: 'game', title: str(d.title, 60) || 'Угада́й, что э́то?', game: { answer: { ru, en }, accept, intro: cleanLines(d.intro, 3), clues, tease: cleanLines(d.tease, 3), win: cleanLines(d.win, 3), reveal: reveal.length ? reveal : [L('N', 'Вре́мя вы́шло!', 'Time is up!'), L('T', 'Э́то ' + ru + '!', 'It is: ' + en + '!')], teach: cleanLines(d.teach, 4) } };
+    return { kind: 'game', title: str(d.title, 60) || PR.game, game: { answer: { ru, en }, accept, intro: cleanLines(d.intro, 3), clues, tease: cleanLines(d.tease, 3), win: cleanLines(d.win, 3), reveal: reveal.length ? reveal : [L('N', T2('Вре́мя вы́шло!', 'Die Zeit ist um!'), 'Time is up!'), L('T', T2('Э́то ', 'Das ist ') + ru + '!', 'It is: ' + en + '!')], teach: cleanLines(d.teach, 4) } };
   },
   voice(d, base) {
     if (!d || typeof d !== 'object') return null;
@@ -2352,7 +2584,7 @@ const Inbox = {
   busy: false,
   save() { Store.save('inbox', DATA.inbox.slice(0, 60)); },
   add(q) {
-    DATA.inbox.unshift({ id: newId(), q: q.slice(0, 600), ts: Date.now(), status: 'queued' });
+    DATA.inbox.unshift({ id: newId(), q: q.slice(0, TEXT_MAX), ts: Date.now(), status: 'queued' });
     this.save(); UI.inbox();
     if (S.playing) D.insertNow(ackItems('inbox'), 'inbox');
     if (Writer.kind() === 'mini') UI.note('#askNote', 'Saved. The mini AI only writes story and drills. Switch the writer to Claude or Ollama for answers.');
@@ -2370,7 +2602,7 @@ const Inbox = {
     this.busy = false;
     if (seg) {
       item.status = 'ready'; D.ready.unshift(seg);
-      if (!S.playing) UI.note('#askNote', 'Answer ready. Press Слушать to hear it.');
+      if (!S.playing) UI.note('#askNote', tr('Answer ready. Press Слушать to hear it.'));
       this.save(); UI.inbox(); UI.status();
       this.process();
     } else { item.status = 'queued'; this.save(); UI.inbox(); }
@@ -2383,26 +2615,28 @@ const Inbox = {
 /* ---------- your words ---------- */
 const Vocab = {
   save() { Store.save('vocab', DATA.vocab.slice(-1000)); },
-  parse(text) {
+  parse(text, tl) {
     const out = [];
     for (let part of String(text).split(/[\n,;]+/)) {
       part = part.trim(); if (!part) continue;
       const bits = part.split(/\s*(?:=|:|\s-\s|\s–\s|\s—\s)\s*/);
       const a = (bits[0] || '').trim().slice(0, 60), b = (bits[1] || '').trim().slice(0, 80);
       if (!a) continue;
-      if (isCyr(a)) out.push({ term: a, ru: a, en: b });
-      else out.push({ term: a, ru: b && isCyr(b) ? b : '', en: b && !isCyr(b) ? a + ' (' + b + ')' : a });
+      if (tl) out.push({ term: a, ru: a, en: b });
+      else if (DE && b) out.push(isTL(b) && !isTL(a) ? { term: b, ru: b, en: a } : { term: a, ru: a, en: b });
+      else if (isTL(a)) out.push({ term: a, ru: a, en: b });
+      else out.push({ term: a, ru: b && isTL(b) ? b : '', en: b && !isTL(b) ? a + ' (' + b + ')' : a });
     }
     return out;
   },
-  async add(text) {
+  async add(text, tl) {
     const have = new Set(DATA.vocab.map((w) => norm(w.term)));
-    const items = this.parse(text).filter((it) => { const k = norm(it.term); if (!k || have.has(k)) return false; have.add(k); return true; });
+    const items = this.parse(text, tl).filter((it) => { const k = norm(it.term); if (!k || have.has(k)) return false; have.add(k); return true; });
     if (!items.length) { UI.toast('Those words are already on your list.'); return; }
     const added = items.map((it) => ({ id: newId(), term: it.term, ru: it.ru, en: it.en, uses: 0, added: Date.now(), stage: 0, due: Date.now() }));
     DATA.vocab.push(...added); this.save(); rebuildMine(); UI.vocab();
     UI.toast(added.length === 1 ? 'Added. The hosts will use it.' : added.length + ' words added.');
-    const gap = (w) => !w.ru || !w.en || norm(w.ru) === norm(w.en) || (isCyr(w.ru) && !/\u0301/.test(w.ru) && syllables(w.ru) > 1);
+    const gap = (w) => !w.ru || !w.en || norm(w.ru) === norm(w.en) || (!DE && isCyr(w.ru) && !/\u0301/.test(w.ru) && syllables(w.ru) > 1);
     let missing = added.filter(gap);
     if (missing.length && await Lex.load()) {
       let n = 0;
@@ -2417,8 +2651,10 @@ const Vocab = {
       if (Array.isArray(arr)) for (const r of arr) {
         const w = missing.find((m) => norm(m.term) === norm(r && r.term));
         if (!w) continue;
-        if (!w.ru && isCyr(r.ru)) w.ru = str(r.ru, 60);
-        if ((!w.en || norm(w.en) === norm(w.term)) && r.en && !isCyr(r.en)) w.en = isCyr(w.term) ? str(r.en, 80) : w.en || str(r.en, 80);
+        const tl = r.ru || r.de;
+        if (DE && tl && norm(r.term) === norm(w.term) && norm(tl) !== norm(w.term) && !w.ru) { w.ru = str(tl, 60); w.en = str(r.en, 80) || w.en; }
+        if (!w.ru && tl && (DE || isCyr(tl))) w.ru = str(tl, 60);
+        if ((!w.en || norm(w.en) === norm(w.term)) && r.en && (DE || !isCyr(r.en))) w.en = isTL(w.term) || (DE && norm(w.ru) === norm(w.term)) ? str(r.en, 80) : w.en || str(r.en, 80);
       }
       this.save(); rebuildMine(); UI.vocab();
     } catch (e) { Gen.fail(e); }
@@ -2429,7 +2665,7 @@ const Vocab = {
     for (const w of DATA.vocab) {
       const keys = [norm(stripStress(w.term)), w.ru ? norm(stripStress(w.ru)) : ''].filter(Boolean);
       const gl = gloss.find((g) => norm(stripStress(g.term)) === keys[0]);
-      if (gl) { if (!w.ru && isCyr(gl.ru)) { w.ru = gl.ru; changed = true; } if (isCyr(w.term) && !w.en && gl.en) { w.en = gl.en; changed = true; } }
+      if (gl) { if (!w.ru && gl.ru && (DE || isCyr(gl.ru))) { w.ru = gl.ru; changed = true; } if (isTL(w.term) && !w.en && gl.en) { w.en = gl.en; changed = true; } }
       if (!counts) continue;
       const claimed = U.some((u) => keys.some((k) => u === k || u.includes(k) || (k.length > 4 && u.startsWith(k.slice(0, -2)))));
       if (claimed || (text && hitsText(w, text))) { w.uses = (w.uses || 0) + 1; changed = true; }
@@ -2564,7 +2800,7 @@ async function requestNext(kind, payload) {
   UI.toast(kind === 'words' ? 'Word drill coming up next.' : kind === 'doc' ? 'Doc segment coming up next.' : 'Coming up next.');
   if (kind === 'doc') { payload = await Docs.nextPayload(payload.docId); if (!payload) return; }
   const seg = await Gen.priority(kind, payload);
-  if (seg) { D.ready.unshift(seg); UI.status(); if (!S.playing) UI.toast('Ready. Press Слушать to hear it.'); }
+  if (seg) { D.ready.unshift(seg); UI.status(); if (!S.playing) UI.toast(tr('Ready. Press Слушать to hear it.')); }
 }
 
 /* ---------- guessing game ---------- */
@@ -2578,10 +2814,10 @@ function lev(a, b) {
   return prev[b.length];
 }
 function matchGuess(text, accept) {
-  const g = norm(stripStress(text)).replace(/^(a|an|the|to|это|eto)\s+/, '');
+  const g = norm(stripStress(text)).replace(/^(a|an|the|to|это|eto|der|die|das|ein|eine|einen|das ist)\s+/, '');
   if (!g) return false;
   for (const a0 of accept) {
-    const a = norm(a0).replace(/^(a|an|the|to)\s+/, '');
+    const a = norm(a0).replace(/^(a|an|the|to|der|die|das|ein|eine)\s+/, '');
     if (!a) continue;
     if (g === a || (' ' + g + ' ').includes(' ' + a + ' ')) return true;
     const tol = a.length >= 8 ? 2 : a.length >= 4 ? 1 : 0;
@@ -2622,7 +2858,7 @@ const Game = {
       st.history.unshift({ ru: g.answer.ru, en: g.answer.en, ok: true, pts, ts: Date.now() }); st.history = st.history.slice(0, 30);
       Store.save('game', st); Sfx.win(); UI.game(); UI.gameNote('Correct! It is ' + stripStress(g.answer.ru) + '. Plus ' + pts + '.');
       D.queue = D.queue.filter((it) => !(it.seg === seg && ['intro', 'clue', 'guess', 'reveal'].includes(it.phase)));
-      const win = (g.win.length ? g.win : [L('T', 'Да! Пра́вильно!', 'Yes! Correct!')]).map((l) => mkLine(l, seg, 'win'));
+      const win = (g.win.length ? g.win : [L('T', T2('Да! Пра́вильно!', 'Ja! Richtig!'), 'Yes! Correct!')]).map((l) => mkLine(l, seg, 'win'));
       win.push(mkLine(POINTS[pts], seg, 'win'));
       D.queue.unshift(...win);
       if (D.cur && D.cur.it.seg === seg && ['intro', 'clue', 'guess'].includes(D.cur.it.phase)) D.interrupt();
@@ -2667,12 +2903,12 @@ const Game = {
 /* ---------- story controls ---------- */
 const Story = {
   steer(text) {
-    DATA.story.requests.push(text.slice(0, 200)); DATA.story.requests = DATA.story.requests.slice(-5);
+    DATA.story.requests.push(text.slice(0, TEXT_MAX)); DATA.story.requests = DATA.story.requests.slice(-5);
     Store.save('story', DATA.story); UI.story();
     UI.note('#steerNote', 'Got it. The next episode uses your idea.');
   },
   restart(premise) {
-    DATA.story = { id: newId(), title: 'Но́вая исто́рия', premise: premise.slice(0, 500), episode: 0, recaps: [], words: [], requests: [] };
+    DATA.story = { id: newId(), title: T2('Но́вая исто́рия', 'Neue Geschichte'), premise: premise.slice(0, TEXT_MAX), episode: 0, recaps: [], words: [], requests: [] };
     D.ready = D.ready.filter((s) => s.kind !== 'story');
     Gen.reservedEp = 0;
     D.rot = Plan.cycle.indexOf('story');
@@ -2683,7 +2919,7 @@ const Story = {
 };
 
 /* ---------- built-in course: 30 checked lessons from A1 to A2 (data/course.js) ---------- */
-const COURSE = Array.isArray(window.POVTORI_COURSE) ? window.POVTORI_COURSE : [];
+const COURSE = (() => { const c = DE ? window.POVTORI_COURSE_DE : window.POVTORI_COURSE; return Array.isArray(c) ? c : []; })();
 const Course = {
   on() { return SET.course !== false && COURSE.length > 0; },
   unit(n) { return COURSE.find((u) => u.n === n) || null; },
@@ -2735,8 +2971,8 @@ const Course = {
 /* ---------- word review: a 2-minute round of due words; only a right answer moves a word to its next gap ---------- */
 const Review = {
   on: false, list: [], cur: null, end: 0, right: 0, moved: 0, seen: new Set(), missed: new Set(), timer: 0, ctl: null, nextT: 0,
-  ruOf(w) { return w.ru || (isCyr(w.term) ? w.term : ''); },
-  enOf(w) { return isCyr(w.term) ? w.en || '' : w.en || w.term; },
+  ruOf(w) { return w.ru || (isTL(w.term) ? w.term : ''); },
+  enOf(w) { return isTL(w.term) || (DE && w.ru && norm(w.ru) === norm(w.term)) ? w.en || '' : w.en || w.term; },
   usable(w) { const ru = this.ruOf(w), en = this.enOf(w); return !!(ru && en && norm(ru) !== norm(en) && !/the hosts will teach/.test(en)); },
   due() { return vocabOrder().filter((w) => isDue(w) && this.usable(w)); },
   start() {
@@ -2784,7 +3020,7 @@ const Review = {
     const c = this.cur;
     if (!c || c.answered || c.mode !== 'type') return;
     const exp = dkNorm(this.ruOf(c.w)), got = dkNorm(text || '');
-    if (!got) { UI.toast('Type the Russian first, or tap I do not know.'); return; }
+    if (!got) { UI.toast(tr('Type the Russian first, or tap I do not know.')); return; }
     c.typed = String(text).trim(); c.close = got !== exp && exp.length >= 5 && lev(got, exp) <= 1;
     this.grade(got === exp || c.close);
   },
@@ -2832,6 +3068,7 @@ const lexKey = (s) => String(s || '').toLowerCase().replace(/['\u0300\u0301]/g, 
 const Lex = {
   map: null, d: null, loading: null, anchor: null,
   load() {
+    if (DE) return Promise.resolve(false);
     if (this.map) return Promise.resolve(true);
     if (!this.loading) this.loading = loadLocal('data/dict.js').then(() => { this.build(); return true; }).catch((e) => { this.loading = null; Dbg.warn('Dictionary did not load: ' + ((e && e.message) || e)); return false; });
     return this.loading;
@@ -2888,6 +3125,7 @@ const Lex = {
   },
   async open(span) {
     const text = (span.textContent || '').trim();
+    if (DE) { if (!text || !/[A-Za-zÄÖÜäöüß]/.test(text)) return; this.anchor = span; UI.lex({ text, hits: [], de: true }); return; }
     if (!text || !isCyr(text)) return;
     this.anchor = span;
     UI.lex({ text, loading: !this.map, hits: [] });
@@ -2899,6 +3137,7 @@ const Lex = {
     const a = b.dataset.lex;
     if (a === 'close') { UI.lex(null); return; }
     if (a === 'hear') { if (S.playing) D.pause(); wake(); AE.wake(); if (Music.on) Music.set(0, 0.2); Talk.ru(stripStress(b.dataset.w), 'N', null, {}).catch(() => {}); return; }
+    if (a === 'add' && DE) { Vocab.add(b.dataset.ru, true); b.disabled = true; b.textContent = 'On your list ✓'; return; }
     if (a === 'add' && Vocab.addEntry(b.dataset.ru, b.dataset.en)) { b.disabled = true; b.textContent = 'On your list ✓'; }
   },
   /* every reading of a word: part of speech, gender and animacy, lemma, form slot */
@@ -3096,7 +3335,7 @@ const Quiz = {
     const q = { id: newId(), title: seg.title || '', qs: qs.map((x) => Object.assign(x, { picked: null })), done: false, right: 0, ts: Date.now(), course: seg.course || 0 };
     this.cur = q; UI.quiz();
     Dbg.info('Quiz: ' + q.qs.length + ' questions about ' + stripStress(q.title) + (seg.kind === 'course' ? ', from the course' : (seg.quiz || []).length ? ', written by ' + Writer.short() : ', built from the episode'));
-    const qseg = { kind: 'quiz', title: 'Виктори́на', offline: true, quizId: q.id };
+    const qseg = { kind: 'quiz', title: T2('Виктори́на', 'Quiz'), offline: true, quizId: q.id };
     D.queue.unshift({ type: 'seg', seg: qseg }, ...QUIZ_LINES.intro.map((l) => mkLine(l, qseg, 'quiz')), { type: 'quiz', ms: SET.mode === 'music' ? 22000 : 32000, quiz: q, seg: qseg }, { type: 'segEnd', seg: qseg });
   },
   async window(it, sig) {
@@ -3123,7 +3362,7 @@ const Quiz = {
     if (x.word) { const w = DATA.vocab.find((v) => v.id === x.word); if (w && Vocab.review(w, ok)) { Vocab.save(); UI.vocab(); } }
     if (q.qs.every((y) => y.picked != null)) {
       q.done = true;
-      DATA.game.history.unshift({ ru: 'Виктори́на', en: (q.course ? 'Lesson ' + q.course + ' quiz, ' : 'Story quiz, ') + q.right + ' of ' + q.qs.length, ok: q.right > 0, pts: q.right, ts: Date.now() });
+      DATA.game.history.unshift({ ru: T2('Виктори́на', 'Quiz'), en: (q.course ? 'Lesson ' + q.course + ' quiz, ' : 'Story quiz, ') + q.right + ' of ' + q.qs.length, ok: q.right > 0, pts: q.right, ts: Date.now() });
       if (q.course) { DATA.course.quiz[q.course] = Math.max(DATA.course.quiz[q.course] || 0, q.right); Store.save('course', DATA.course); Course.paint(); }
       DATA.game.history = DATA.game.history.slice(0, 30);
       if (!(D.cur && D.cur.it.type === 'quiz')) UI.toast(q.right + ' of ' + q.qs.length + ' right. Plus ' + q.right + (q.right === 1 ? ' point.' : ' points.'));
@@ -3170,8 +3409,8 @@ const Progress = {
 };
 
 /* ---------- dictation: hear a line, type it, see every wrong letter ---------- */
-const RU_KB = ['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'];
-const dkNorm = (s) => prepRaw(s).toLowerCase().replace(/[̀́]/g, '').replace(/ё/g, 'е').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+const RU_KB = DE ? ['äöüß', 'ÄÖÜ'] : ['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'];
+const dkNorm = (s) => (DE ? String(s || '').normalize('NFC').toLowerCase().replace(/ß/g, 'ss') : prepRaw(s).toLowerCase().replace(/[̀́]/g, '').replace(/ё/g, 'е')).replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 function alignChars(a, b) {
   const n = a.length, m = b.length, T = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = 0; i <= n; i++) T[i][0] = i;
@@ -3274,7 +3513,7 @@ function targetInfo(t) {
       const ch = w[i];
       if (ch === '́') continue;
       text += ch;
-      if (/[аеёиоуыэюяaeiouy]/i.test(ch)) { if (w[i + 1] === '́' || /ё/i.test(ch)) stress = n; n++; }
+      if (/[аеёиоуыэюяaeiouyäöü]/i.test(ch) && !(DE && /[aeiouyäöü]/i.test(w[i - 1] || ''))) { if (w[i + 1] === '́' || /ё/i.test(ch)) stress = n; n++; }
     }
     if (n === 1) stress = 0;
     words.push({ text, n, start: vowels, stress }); vowels += n;
@@ -3410,7 +3649,7 @@ function tipsFor(m) {
   if (m.rate < 2.4) t.push('Pretty slow. Link the words together on one breath.');
   else if (m.rate > 5.6) t.push('Fast! Slow down a little so every vowel lands.');
   if (m.longestPause > 0.7) t.push('A ' + m.longestPause.toFixed(1) + ' second pause in the middle. Say it in one go.');
-  if (m.rangeSt < 3) t.push('Your melody is flat. Russian moves the pitch on the stressed word.');
+  if (m.rangeSt < 3) t.push(tr('Your melody is flat. Russian moves the pitch on the stressed word.'));
   if (m.question && m.finalSt < 0.8 && m.rangeSt < 5) t.push('It is a question, so lift your pitch on the key word.');
   if (m.snr < 14) t.push('Lots of background noise. Find a quieter spot.');
   if (m.words && m.words.pct < 80) t.unshift('The recognizer heard "' + m.words.heard + '". Compare it with the phrase.');
@@ -3419,21 +3658,24 @@ function tipsFor(m) {
 }
 function localRating(m, base) {
   const s = base.total;
-  const lines = s >= 8 ? [L('N', 'Вау! О́чень хорошо́!', 'Wow! Very good!'), L('T', 'Ты говори́шь как ди́ктор!', 'You sound like a radio announcer!')]
+  const lines = DE ? (s >= 8 ? [L('N', 'Wow! Sehr gut!', 'Wow! Very good!'), L('T', 'Du klingst wie ein Radiosprecher!', 'You sound like a radio announcer!')]
+    : s >= 5 ? [L('N', 'Nicht schlecht! Gut.', 'Not bad! Good.'), L('T', 'Noch einmal, langsam.', 'Once more, slowly.')]
+    : [L('N', 'Hm. Versuch es noch einmal.', 'Hmm. Let us try again.'), L('T', 'Langsam und laut!', 'Slowly and loudly!')])
+    : s >= 8 ? [L('N', 'Вау! О́чень хорошо́!', 'Wow! Very good!'), L('T', 'Ты говори́шь как ди́ктор!', 'You sound like a radio announcer!')]
     : s >= 5 ? [L('N', 'Непло́хо! Хорошо́.', 'Not bad! Good.'), L('T', 'Ещё раз, ме́дленно.', 'Once more, slowly.')]
     : [L('N', 'Хм. Дава́й ещё раз.', 'Hmm. Let us try again.'), L('T', 'Ме́дленно и гро́мко!', 'Slowly and loudly!')];
   const tips = tipsFor(m);
   tips.slice(0, 2).forEach((t, i) => lines.push(E(i % 2 ? 'N' : 'T', t)));
-  return { score: s, badge: s >= 8 ? 'Почти́ ди́ктор' : s >= 5 ? 'На пути́' : 'Разми́нка', badgeEn: s >= 8 ? 'Almost a radio host' : s >= 5 ? 'On the way' : 'Warm-up', targetEn: '', lines, tips, live: false };
+  return { score: s, badge: DE ? (s >= 8 ? 'Fast ein Profi' : s >= 5 ? 'Auf dem Weg' : 'Aufwärmen') : s >= 8 ? 'Почти́ ди́ктор' : s >= 5 ? 'На пути́' : 'Разми́нка', badgeEn: s >= 8 ? 'Almost a radio host' : s >= 5 ? 'On the way' : 'Warm-up', targetEn: '', lines, tips, live: false };
 }
 function voiceSegment(clip, r, target) {
-  const seg = { kind: 'voice', title: 'Голосово́е сообще́ние', offline: !r.live, items: [] };
-  seg.items.push(mkLine(L('N', 'Стоп! У нас голосово́е сообще́ние!', 'Stop! We have a voice message!'), seg, 'intro'));
-  seg.items.push(mkLine(L('T', 'Слу́шаем!', 'Let us listen!'), seg, 'intro'));
+  const seg = { kind: 'voice', title: T2('Голосово́е сообще́ние', 'Sprachnachricht'), offline: !r.live, items: [] };
+  seg.items.push(mkLine(L('N', T2('Стоп! У нас голосово́е сообще́ние!', 'Stopp! Wir haben eine Sprachnachricht!'), 'Stop! We have a voice message!'), seg, 'intro'));
+  seg.items.push(mkLine(L('T', T2('Слу́шаем!', 'Wir hören zu!'), 'Let us listen!'), seg, 'intro'));
   seg.items.push({ type: 'call', clip, seg });
   r.lines.forEach((l) => seg.items.push(mkLine(l, seg, 'rate')));
-  seg.items.push(mkLine(L('N', 'На́ша оце́нка: ' + NUMW[r.score] + ' из десяти́!', 'Our score: ' + r.score + ' out of 10!'), seg, 'rate'));
-  if (target && isCyr(target)) seg.items.push(mkLine(R('T', target, r.targetEn || 'Your phrase. Say it once more.'), seg, 'rate'));
+  seg.items.push(mkLine(L('N', T2('На́ша оце́нка: ' + NUMW[r.score] + ' из десяти́!', 'Unsere Note: ' + NUMW[r.score] + ' von zehn!'), 'Our score: ' + r.score + ' out of 10!'), seg, 'rate'));
+  if (target && isTL(target)) seg.items.push(mkLine(R('T', target, r.targetEn || 'Your phrase. Say it once more.'), seg, 'rate'));
   return seg;
 }
 function drawWave(cv, m) {
@@ -3475,7 +3717,7 @@ const VoiceCheck = {
       let r = null;
       if (Gen.available()) {
         if (S.playing) D.insertNow(ackItems('voice'), 'voice');
-        UI.vBusy('Nika and Tyoma are rating it…', true);
+        UI.vBusy(tr('Nika and Tyoma are rating it…'), true);
         try { r = Parse.voice(await Gen.ask(Prompts.voice(target, m, base), { tier: 'quick' }), base); } catch (e) { Gen.fail(e); }
       }
       if (!r) r = localRating(m, base);
@@ -3581,7 +3823,7 @@ const Writer = {
     let r;
     try {
       r = await fetch(base + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: opts.signal,
-        body: JSON.stringify({ model: SET.ollamaModel, stream: false, format: 'json', options: { temperature: 0.8 }, messages: [{ role: 'user', content: prompt }] }) });
+        body: JSON.stringify({ model: SET.ollamaModel, stream: false, format: 'json', options: { temperature: 0.8, num_ctx: 8192 }, messages: [{ role: 'user', content: prompt }] }) });
     } catch (e) {
       if (e && e.name === 'AbortError') throw { code: 'cancelled' };
       throw { code: 'offline', message: 'Ollama did not answer at ' + base + '. Start it with OLLAMA_ORIGINS=* set.' };
@@ -3625,8 +3867,8 @@ function writerFields() {
   const k = $('#wKind').value;
   $$('[data-w]').forEach((el) => { el.hidden = el.dataset.w !== k; });
   $('#wHelp').textContent = k === 'claude' ? 'Get a key at console.anthropic.com. This page sends it only to api.anthropic.com, and its security policy blocks every other address. By default the key lives in memory and is gone when you close the tab. Tick Remember to keep it on this computer. Tip: make a separate key with a spend limit for this. Needs internet.'
-    : k === 'ollama' ? 'Install Ollama, run "ollama pull ' + ($('#wOllamaModel').value || 'qwen2.5:7b') + '", then start Ollama on this computer with OLLAMA_ORIGINS=* so this page can reach it. Works offline. Small models make more Russian mistakes than Claude.'
-    : k === 'mini' ? 'A local model runs right in this browser. Free and fully offline. The built-in Gemma 3 270M is tiny, so expect clumsy Russian. For better Russian, download a bigger GGUF model (for example Qwen2.5 1.5B Instruct, the q4_k_m file, about 1.1 GB) and pick it with "Use a bigger model file". It writes story episodes and word drills, and a dictionary check drops lines with broken grammar before they go on air. Questions, docs and ratings need Claude or Ollama.'
+    : k === 'ollama' ? 'Install Ollama, run "ollama pull ' + ($('#wOllamaModel').value || 'qwen2.5:7b') + tr('", then start Ollama on this computer with OLLAMA_ORIGINS=* so this page can reach it. Works offline. Small models make more Russian mistakes than Claude.')
+    : k === 'mini' ? tr('A local model runs right in this browser. Free and fully offline. The built-in Gemma 3 270M is tiny, so expect clumsy Russian. For better Russian, download a bigger GGUF model (for example Qwen2.5 1.5B Instruct, the q4_k_m file, about 1.1 GB) and pick it with "Use a bigger model file". It writes story episodes and word drills, and a dictionary check drops lines with broken grammar before they go on air. Questions, docs and ratings need Claude or Ollama.')
     : 'No writer. The radio plays the built-in episodes, games, drills and reruns, fully offline.';
 }
 function saveWriter() {
@@ -3726,7 +3968,7 @@ const Rec = {
     this.sr = null;
     if (SR) {
       try {
-        const r = new SR(); r.lang = 'ru-RU'; r.interimResults = false; r.continuous = true; r.maxAlternatives = 1;
+        const r = new SR(); r.lang = TL.bcp; r.interimResults = false; r.continuous = true; r.maxAlternatives = 1;
         r.onresult = (ev) => { let t = ''; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' '; this.heard = t.trim(); };
         r.onerror = () => {};
         r.start(); this.sr = r;
@@ -3766,16 +4008,34 @@ function explainMini(e) {
   if (/WebAssembly|wasm|unsafe-eval/i.test(m)) return 'this browser blocked WebAssembly.';
   return (m.slice(0, 140) || 'unknown error') + '.' + (MiniAI.custom ? ' Try another model file, or go back to the built-in one in settings.' : '');
 }
-const MINI_GRAMMAR = (n, w = 8) => 'root ::= ' + Array(n).fill('line').join(' ') + '\nline ::= who ": " ru " | " en "\\n"\nwho ::= "N" | "T"\nru ::= rw (" " rw){0,' + (w - 1) + '} [.!?]\nrw ::= [а-яА-ЯёЁ]+ ","?\nen ::= ew (" " ew){0,' + (w + 3) + '} [.!?]\new ::= [A-Za-z\']+ ","?';
+/* letters the model may use for the language being learned: Cyrillic, or German with umlauts, ß and the hyphen of U-Bahn */
+const MINI_CH = DE ? '[a-zA-ZäöüÄÖÜß] [a-zA-ZäöüÄÖÜß-]*' : '[а-яА-ЯёЁ]+';
+const MINI_GRAMMAR = (n, w = 8) => 'root ::= ' + Array(n).fill('line').join(' ') + '\nline ::= who ": " ru " | " en "\\n"\nwho ::= "N" | "T"\nru ::= rw (" " rw){0,' + (w - 1) + '} [.!?]\nrw ::= ' + MINI_CH + ' ","?\nen ::= ew (" " ew){0,' + (w + 3) + '} [.!?]\new ::= [A-Za-z\']+ ","?';
 const MINI_HEAD = 'Povtori FM is a radio show in very simple Russian for beginners. Nika (N) and Tyoma (T) tell a story in short sentences. Every line is Russian, then | and the English translation.\n\n';
 const MINI_HEAD_A2 = 'Povtori FM is a radio show in simple Russian for learners. Nika (N) and Tyoma (T) tell a story about what happened, mostly in the past tense, in short sentences. Every line is Russian, then | and the English translation.\n\n';
-const miniHead = () => (isA2() ? MINI_HEAD_A2 : MINI_HEAD);
-const MINI_CAFE = [L('N', 'Маша идёт в кафе.', 'Masha goes to a café.'), L('T', 'Она хочет кофе.', 'She wants coffee.'), L('N', 'Кофе, пожалуйста!', 'Coffee, please!'), L('T', 'Сколько стоит?', 'How much is it?'), L('N', 'Сто рублей.', 'One hundred rubles.'), L('T', 'Спасибо! Очень вкусно.', 'Thank you! Very tasty.'), L('N', 'А Борис дома. Он спит.', 'And Boris is at home. He is sleeping.')];
-const MINI_PAST = [L('N', 'Вчера Маша была в парке.', 'Yesterday Masha was in the park.'), L('T', 'Она гуляла с другом.', 'She walked with a friend.'), L('N', 'Потом они пошли в кафе.', 'Then they went to a café.'), L('T', 'Маша пила чай с лимоном.', 'Masha drank tea with lemon.'), L('N', 'А Борис спал дома на диване.', 'And Boris slept at home on the sofa.'), L('T', 'Вечером Маша купила рыбу.', 'In the evening Masha bought fish.'), L('N', 'Борис был очень рад!', 'Boris was very happy!')];
-const MINI_WORDS = 'Word: кошка | cat\nN: Кошка. | A cat.\nT: Это моя кошка. | This is my cat.\nN: Кошка спит. | The cat is sleeping.\nT: Кошка любит молоко. | The cat loves milk.\n###\n\nWord: кофе | coffee\nN: Кофе. | Coffee.\nT: Я пью кофе. | I drink coffee.\nN: Кофе горячий. | The coffee is hot.\nT: Ты хочешь кофе? | Do you want coffee?\n###\n\n';
+const MINI_HEAD_DE = 'Wiederhole FM is a radio show in very simple German for beginners. Nina (N) and Tom (T) tell a story in short sentences. Every line is German, then | and the English translation.\n\n';
+const MINI_HEAD_A2_DE = 'Wiederhole FM is a radio show in simple German for learners. Nina (N) and Tom (T) tell a story about what happened, mostly in the Perfekt, in short sentences. Every line is German, then | and the English translation.\n\n';
+const miniHead = () => (DE ? (isA2() ? MINI_HEAD_A2_DE : MINI_HEAD_DE) : isA2() ? MINI_HEAD_A2 : MINI_HEAD);
+const MINI_CAFE = DE ? [L('N', 'Lena geht ins Café.', 'Lena goes to a café.'), L('T', 'Sie möchte einen Kaffee.', 'She would like a coffee.'), L('N', 'Einen Kaffee, bitte!', 'A coffee, please!'), L('T', 'Was kostet das?', 'How much is it?'), L('N', 'Drei Euro.', 'Three euros.'), L('T', 'Danke! Sehr lecker.', 'Thank you! Very tasty.'), L('N', 'Und Bruno ist zu Hause. Er schläft.', 'And Bruno is at home. He is sleeping.')] : [L('N', 'Маша идёт в кафе.', 'Masha goes to a café.'), L('T', 'Она хочет кофе.', 'She wants coffee.'), L('N', 'Кофе, пожалуйста!', 'Coffee, please!'), L('T', 'Сколько стоит?', 'How much is it?'), L('N', 'Сто рублей.', 'One hundred rubles.'), L('T', 'Спасибо! Очень вкусно.', 'Thank you! Very tasty.'), L('N', 'А Борис дома. Он спит.', 'And Boris is at home. He is sleeping.')];
+const MINI_PAST = DE ? [L('N', 'Gestern war Lena im Park.', 'Yesterday Lena was in the park.'), L('T', 'Sie ist mit einem Freund spazieren gegangen.', 'She went for a walk with a friend.'), L('N', 'Dann sind sie ins Café gegangen.', 'Then they went to a café.'), L('T', 'Lena hat Tee mit Zitrone getrunken.', 'Lena drank tea with lemon.'), L('N', 'Und Bruno hat zu Hause auf dem Sofa geschlafen.', 'And Bruno slept at home on the sofa.'), L('T', 'Am Abend hat Lena Fisch gekauft.', 'In the evening Lena bought fish.'), L('N', 'Bruno war sehr glücklich!', 'Bruno was very happy!')] : [L('N', 'Вчера Маша была в парке.', 'Yesterday Masha was in the park.'), L('T', 'Она гуляла с другом.', 'She walked with a friend.'), L('N', 'Потом они пошли в кафе.', 'Then they went to a café.'), L('T', 'Маша пила чай с лимоном.', 'Masha drank tea with lemon.'), L('N', 'А Борис спал дома на диване.', 'And Boris slept at home on the sofa.'), L('T', 'Вечером Маша купила рыбу.', 'In the evening Masha bought fish.'), L('N', 'Борис был очень рад!', 'Boris was very happy!')];
+const MINI_WORDS = DE ? 'Word: die Katze | cat\nN: Die Katze. | The cat.\nT: Das ist meine Katze. | This is my cat.\nN: Die Katze schläft. | The cat is sleeping.\nT: Die Katze mag Milch. | The cat likes milk.\n###\n\nWord: der Kaffee | coffee\nN: Der Kaffee. | The coffee.\nT: Ich trinke Kaffee. | I drink coffee.\nN: Der Kaffee ist heiß. | The coffee is hot.\nT: Möchtest du Kaffee? | Do you want coffee?\n###\n\n' : 'Word: кошка | cat\nN: Кошка. | A cat.\nT: Это моя кошка. | This is my cat.\nN: Кошка спит. | The cat is sleeping.\nT: Кошка любит молоко. | The cat loves milk.\n###\n\nWord: кофе | coffee\nN: Кофе. | Coffee.\nT: Я пью кофе. | I drink coffee.\nN: Кофе горячий. | The coffee is hot.\nT: Ты хочешь кофе? | Do you want coffee?\n###\n\n';
 /* chat examples from course lessons 10 and 22, checked lines. They open every chat prompt, so the engine keeps them cached.
    Mostly narration: an example full of "Маша говорит:" made Qwen write 7 of 10 lines that way */
-const MINI_EX = {
+const MINI_EX_DE = {
+  A1: { title: 'Mein Tag', words: 'morgens, Café', lines: [
+    ['N', 'Morgens trinke ich Tee.', 'In the morning I drink tea.'], ['T', 'Und ich trinke morgens Kaffee. Dann frühstücke ich.', 'And in the morning I drink coffee. Then I have breakfast.'],
+    ['N', 'Lena frühstückt auch. Dann fährt sie zur Uni.', 'Lena has breakfast too. Then she goes to the university.'], ['T', 'Mittags isst Lena im Café.', 'At noon Lena eats in a café.'],
+    ['N', 'Und Bruno isst zu Hause.', 'And Bruno eats at home.'], ['T', 'Abends geht Lena nach Hause.', 'In the evening Lena goes home.'],
+    ['N', 'Sie kocht und liest.', 'She cooks and reads.'], ['T', 'Und Bruno?', 'And Bruno?'],
+    ['N', 'Bruno schläft. Morgens, mittags und abends.', 'Bruno sleeps. In the morning, at noon and in the evening.'], ['T', 'Und nachts spielt Bruno!', 'And at night Bruno plays!']] },
+  A2: { title: 'Wo warst du?', words: 'der Markt, die Oma', lines: [
+    ['N', 'Tom, wo warst du am Samstag?', 'Tom, where were you on Saturday?'], ['T', 'Am Samstag war ich auf dem Markt.', 'On Saturday I was at the market.'],
+    ['N', 'Und ich bin ins Kino gegangen.', 'And I went to the cinema.'], ['T', 'Am Samstag ist Lena einkaufen gegangen.', 'On Saturday Lena went shopping.'],
+    ['N', 'Sie hat Brot, Käse und Milch gekauft.', 'She bought bread, cheese and milk.'], ['T', 'Und am Sonntag ist sie zu ihrer Oma gefahren.', 'And on Sunday she went to see her grandma.'],
+    ['N', 'Die Oma wohnt auf dem Land. Das ist weit.', 'Grandma lives in the country. That is far.'], ['T', 'Lena ist zwei Stunden mit dem Zug gefahren.', 'Lena traveled for two hours by train.'],
+    ['N', 'Die Oma war sehr froh.', 'Grandma was very happy.'], ['T', 'Und Bruno ist zu Hause geblieben.', 'And Bruno stayed at home.']] },
+};
+const MINI_EX = DE ? MINI_EX_DE : {
   A1: { title: 'Мой день', words: 'утром, кафе', lines: [
     ['N', 'Утром я пью чай.', 'In the morning I drink tea.'], ['T', 'А я утром пью кофе. Потом я завтракаю.', 'And in the morning I drink coffee. Then I have breakfast.'],
     ['N', 'Маша тоже завтракает. Потом она идёт в университет.', 'Masha has breakfast too. Then she goes to the university.'], ['T', 'Днём Маша обедает в кафе.', 'In the afternoon Masha has lunch in a café.'],
@@ -3791,7 +4051,7 @@ const MINI_EX = {
 };
 /* the grammar for chat replies: hosts take turns, Tyoma first, so the intro line by Nika and the outro by Tyoma keep the rhythm.
    A line holds one or two sentences, like the examples ("Да, есть. Что ещё?") */
-const MINI_TEXT = (w) => '\nru ::= rs (" " rs)?\nrs ::= rw (" " rw){0,' + (w - 1) + '} [.!?]\nrw ::= [а-яА-ЯёЁ]+ [,:]?\nen ::= es (" " es)?\nes ::= ew (" " ew){0,' + (w + 3) + '} [.!?]\new ::= [A-Za-z\']+ [,:]?';
+const MINI_TEXT = (w) => '\nru ::= rs (" " rs)?\nrs ::= rw (" " rw){0,' + (w - 1) + '} [.!?]\nrw ::= ' + MINI_CH + ' [,:]?\nen ::= es (" " es)?\nes ::= ew (" " ew){0,' + (w + 3) + '} [.!?]\new ::= [A-Za-z\']+ [,:]?';
 const MINI_PAIRS = (pairs, w) => 'root ::= ' + Array(pairs).fill('pair').join(' ') + '\npair ::= "T: " ru " | " en "\\n" "N: " ru " | " en "\\n"' + MINI_TEXT(w);
 const MINI_STOP = new Set('the and a an of to in on at for with his her their its is are was were be been that this about story episode please some has have had will would can could should into from by it he she they we you me my your our them him us there here then than so very more most also only one two и в на с не что это он она они мы вы я ты а но по к у о из за как'.split(' '));
 /* the user's own words may be missing from the dictionary: then their stems pass the unknown-word check */
@@ -3804,6 +4064,47 @@ function miniIdeaUsed(idea, lines) {
 }
 const miniEp = (title, lines, words) => 'Episode: ' + stripStress(title) + '\n' + (words ? 'Words: ' + words + '\n' : '') +
   lines.filter((l) => l.lang !== 'en' && l.ru).slice(0, 12).map((l) => (l.who === 'T' ? 'T' : 'N') + ': ' + stripStress(l.ru) + ' | ' + l.en).join('\n') + '\n###\n\n';
+/* the German side has no big dictionary, so the mini AI's German lines get cheap checks from 153 common nouns:
+   the article fits the noun (einen Hähnchen, ein neues Hut, ins Park, in der Park are wrong), the English names the noun
+   (Hut is a hat, not a cat), and no sentence stops right after a preposition and its article */
+const DE_NOUNS = new Map('der Kater:tomcat,cat;die Katze:cat;der Hund:dog;das Haus:house,home;die Wohnung:flat,apartment;die Küche:kitchen;das Zimmer:room;das Bett:bed;der Tisch:table;der Stuhl:chair;das Fenster:window;die Tür:door;das Buch:book;der Hut:hat;die Mütze:cap,hat;die Jacke:jacket,coat;der Mantel:coat;der Schuh:shoe;das Kleid:dress;die Hose:trousers,pants;der Kaffee:coffee;der Tee:tea;die Milch:milk;das Wasser:water;das Brot:bread;der Käse:cheese;der Fisch:fish;das Fleisch:meat;der Apfel:apple;die Banane:banana;der Kuchen:cake;die Pizza:pizza;die Suppe:soup;das Ei:egg;das Bier:beer;der Wein:wine;der Saft:juice;der Zucker:sugar;das Salz:salt;das Eis:ice;die Schokolade:chocolate;das Hähnchen:chicken;das Hühnchen:chicken;das Huhn:chicken,hen;die Stadt:city,town;die Straße:street,road;der Park:park;der Laden:shop,store;der Supermarkt:supermarket,store;der Markt:market;das Café:café,cafe,coffee;das Restaurant:restaurant;der Bahnhof:station;der Zug:train;der Bus:bus;das Auto:car;das Fahrrad:bike,bicycle;die U-Bahn:subway,metro,underground,tube,train;die Schule:school;die Uni:university,uni,college;die Universität:university;die Bibliothek:library;die Arbeit:work,job;das Büro:office;der Freund:friend,boyfriend;die Freundin:friend,girlfriend;die Mutter:mother,mom,mum;der Vater:father,dad;der Bruder:brother;die Schwester:sister;die Oma:grandma,grandmother,granny;der Opa:grandpa,grandfather;das Kind:child,kid,baby;der Mann:man,husband;die Frau:woman,wife,mrs,lady;der Junge:boy;das Mädchen:girl;der Nachbar:neighbor,neighbour;die Nachbarin:neighbor,neighbour;der Lehrer:teacher;die Lehrerin:teacher;der Arzt:doctor;der Tag:day;die Nacht:night;der Abend:evening,night;die Woche:week;das Jahr:year;die Stunde:hour,lesson;die Minute:minute;die Uhr:clock,watch,time;die Zeit:time;das Wetter:weather;der Regen:rain;die Sonne:sun;der Schnee:snow;der Wind:wind;der Baum:tree;die Blume:flower;der Garten:garden,yard;der Wald:forest,woods;das Meer:sea,ocean;der Berg:mountain;das Geld:money,cash;das Telefon:phone,telephone;das Handy:phone,mobile,cell;die Musik:music;der Film:film,movie;das Kino:cinema,movie;das Spiel:game,match,play;der Ball:ball;der Fußball:football,soccer;die Hand:hand;der Kopf:head;das Auge:eye;das Herz:heart;der Name:name;die Frage:question;die Antwort:answer;das Problem:problem;die Idee:idea;das Geschenk:gift,present;die Party:party;der Urlaub:vacation,holiday;die Reise:trip,journey,travel;der Vogel:bird;die Maus:mouse;das Pferd:horse;die Kuh:cow;das Schwein:pig;die Ente:duck;die Hütte:hut,cabin;der Brief:letter;die Zeitung:newspaper,paper;das Bild:picture,painting,photo,image;die Lampe:lamp,light;das Sofa:sofa,couch;die Tasche:bag,pocket,purse;der Schlüssel:key;die Flasche:bottle;das Glas:glass,jar;die Tasse:cup,mug;der Teller:plate;das Essen:food,meal,dinner,lunch;das Frühstück:breakfast;das Mittagessen:lunch;das Abendessen:dinner,supper;die Mensa:canteen,cafeteria;die Kellnerin:waitress,waiter,server;der Kellner:waiter,server;der Chef:boss,chef;die Familie:family;der Fernseher:tv,television;der Computer:computer'.split(';').map((x) => { const [a, g] = x.split(':'); const [art, w] = a.split(' '); return [w, { g: { der: 'm', die: 'f', das: 'n' }[art], en: g.split(',') }]; }));
+const DE_ART = { ins: 'n', im: 'mn', zum: 'mn', vom: 'mn', beim: 'mn', am: 'mn', zur: 'f', ein: 'mn', einen: 'm', einem: 'mn', einer: 'f', eine: 'f', eines: 'mn', der: 'mfp', die: 'fp', das: 'n', den: 'mp', dem: 'mn', des: 'mn', kein: 'mn', keinen: 'm', keine: 'fp', keinem: 'mn', keiner: 'fp', mein: 'mn', meinen: 'm', meine: 'fp', meinem: 'mn', meiner: 'fp', dein: 'mn', deinen: 'm', deine: 'fp', sein: 'mn', seinen: 'm', seine: 'fp', ihr: 'mn', ihren: 'm', ihre: 'fp' };
+function deNoun(w) {
+  if (DE_NOUNS.has(w)) return { w, x: DE_NOUNS.get(w), plural: false };
+  for (const end of ['en', 'er', 'n', 'e', 's']) if (w.length > end.length + 2 && w.endsWith(end) && DE_NOUNS.has(w.slice(0, -end.length))) return { w: w.slice(0, -end.length), x: DE_NOUNS.get(w.slice(0, -end.length)), plural: true };
+  return null;
+}
+const DE_DAT_PREP = /^(mit|nach|bei|seit|von|zu|aus|in|an|auf|unter|über|vor|hinter|neben|zwischen)$/i;
+const DE_BARE = /^(ein|kein|mein|dein|sein|ihr|unser|euer)$/i;
+function deCheck(de, en, title) {
+  /* a preposition and an article right before the end of a sentence: the noun went missing (geht mit dem.); was ist das? is fine */
+  if (/\b(mit|zu|von|aus|bei|nach|in|an|auf|für|durch|ohne|um)\s+(der|die|das|dem|den|des|ein|eine|einen|einem|einer)\s*[.!?]/i.test(de)) return 'unfinished sentence';
+  const toks = String(de).match(/[A-Za-zÄÖÜäöüß-]+/g) || [], eng = String(en).toLowerCase().match(/[a-zé]+/g) || [];
+  for (let i = 0; i < toks.length; i++) {
+    if (!/^[A-ZÄÖÜ]/.test(toks[i])) continue;
+    const hit = deNoun(toks[i]);
+    if (!hit) continue;
+    if (!title && !hit.x.en.some((g) => eng.some((e) => e === g || e === g + 's' || e === g + 'es' || (g.length >= 4 && e.startsWith(g))))) return 'meaning ' + toks[i];
+    if (hit.plural) continue;
+    let j = i - 1;
+    while (j >= 0 && j >= i - 3 && /^[a-zäöüß]+(e|en|er|es|em)$/.test(toks[j]) && !DE_ART[toks[j]]) j--;
+    /* ist das Kaffee? is that coffee: das after a form of sein points, it is no article */
+    let art = j >= 0 && !(j > 0 && /^(ist|sind|war|waren)$/i.test(toks[j - 1]) && /^(der|die|das)$/i.test(toks[j])) ? DE_ART[toks[j].toLowerCase()] : null;
+    if (art) {
+      const a = toks[j].toLowerCase(), adj = toks.slice(j + 1, i);
+      /* ein neuer Hut, ein neues Buch: after a bare ein the adjective ending shows the gender */
+      if (DE_BARE.test(a) && adj.length) { const e = adj[adj.length - 1]; if (/er$/.test(e)) art = 'm'; else if (/es$/.test(e)) art = 'n'; }
+      /* in der Stadt, mit der U-Bahn: der after one of these prepositions is feminine; mit den is plural */
+      if (j > 0 && DE_DAT_PREP.test(toks[j - 1])) { if (a === 'der') art = 'f'; else if (a === 'den' && /^(mit|nach|bei|seit|von|zu|aus)$/i.test(toks[j - 1])) art = 'p'; }
+      if (!art.includes(hit.x.g)) return 'article ' + toks.slice(j, i + 1).join(' ');
+    }
+  }
+  return '';
+}
+/* German and English share an alphabet: a German line needs a German mark (ä ö ü ß, a German little word, a capitalised noun) and no English little words */
+const MINI_EN_SMALL = /\b(the|and|is|are|you|your|to|of|with|goes|has|have|it|this|that|what|where|she|he|they|we|my|his|her|at)\b/i;
+const MINI_DE_SMALL = /\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|ist|sind|bin|ich|du|er|sie|es|wir|ihr|nicht|kein|keine|mit|zu|zum|zur|im|ins|auf|hat|habe|hast|haben|war|auch|sehr|gern|jetzt|heute|was|wo|wie|noch|schon|mal)\b/i;
+const miniLooksDE = (t) => /[A-Za-zäöüÄÖÜß]/.test(t) && !MINI_EN_SMALL.test(t) && (/[äöüß]/i.test(t) || MINI_DE_SMALL.test(t) || /\s[A-ZÄÖÜ]/.test(t) || t.split(' ').length <= 2);
 function miniLines(text, max, maxWords = 10) {
   const out = [], seen = new Set();
   for (const raw of String(text).split('\n')) {
@@ -3812,9 +4113,13 @@ function miniLines(text, max, maxWords = 10) {
     const m = line.match(/^([NT])\s*:\s*(.+?)\s*\|\s*(.+?)\s*$/);
     if (!m) continue;
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-    const who = m[1], ru = cap(m[2].replace(/\s+/g, ' ')), en = cap(m[3].replace(/\s+/g, ' '));
-    if (!/[Ѐ-ӿ]/.test(ru) || /[A-Za-z]{3,}/.test(ru.replace(/\bFM\b/g, ''))) continue;
-    if (!/[A-Za-z]/.test(en) || /[Ѐ-ӿ]/.test(en)) continue;
+    const tidy = (t) => cap(t.replace(/\s+/g, ' ').replace(/,\s*([.!?])$/, '$1'));
+    const who = m[1], ru = tidy(m[2]), en = tidy(m[3]);
+    if (DE) { if (!miniLooksDE(ru) || /[äöüßÄÖÜ]/.test(en) || !/[A-Za-z]/.test(en) || norm(ru) === norm(en)) continue; }
+    else {
+      if (!/[Ѐ-ӿ]/.test(ru) || /[A-Za-z]{3,}/.test(ru.replace(/\bFM\b/g, ''))) continue;
+      if (!/[A-Za-z]/.test(en) || /[Ѐ-ӿ]/.test(en)) continue;
+    }
     if (ru.length < 2 || ru.length > 110 || en.length > 160 || ru.split(' ').length > maxWords || en.split(' ').length > maxWords + 8) continue;
     const k = norm(ru);
     if (!k || seen.has(k)) continue;
@@ -3956,6 +4261,10 @@ const MiniAI = {
   },
   sys() {
     const a2 = isA2();
+    if (DE) return 'You write Wiederhole FM, a radio show in ' + (a2 ? 'simple German for CEFR A2 learners' : 'very simple German for CEFR A1 beginners') + '. Two hosts tell a story together: Nina (N) is a woman, Tom (T) is a man.\n' +
+      'Write only lines in this format, one per line:\nT: German sentence. | English translation.\nRules:\n- ' + (a2 ? '4 to 11 words per German sentence. Present tense and the Perfekt.' : '2 to 8 words per German sentence. Present tense.') +
+      '\n- Only common everyday words, with correct grammar, articles and endings. Capitalize every noun.\n- The hosts tell what happens, like a story on the radio. A little dialogue is fine.\n' +
+      '- A light, friendly story about everyday life: home, food, shops, cafés, friends, pets, weather, the city. No violence, crime or scary events.\n- The English is a close translation of the German.';
     return 'You write Povtori FM, a radio show in ' + (a2 ? 'simple Russian for CEFR A2 learners' : 'very simple Russian for CEFR A1 beginners') + '. Two hosts tell a story together: Nika (N) is a woman, Tyoma (T) is a man.\n' +
       'Write only lines in this format, one per line:\nT: Russian sentence. | English translation.\nRules:\n- ' + (a2 ? '4 to 11 words per Russian sentence. Past, present and future tense.' : '2 to 8 words per Russian sentence. Present tense.') +
       '\n- Only common everyday words, with correct grammar and case endings.\n- The hosts tell what happens, like a story on the radio. A little dialogue is fine.\n- Nika speaks of herself as a woman (я была), Tyoma as a man (я был).\n' +
@@ -3982,7 +4291,7 @@ const MiniAI = {
       seen.add(k);
       const a = stems(l.ru);
       if (kept.some((b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n >= 3 && n / (a.size + b.size - n) >= 0.6; })) { drop.push('near copy'); continue; }
-      const why = Lex.check(l.ru, l.who, allow, l.en);
+      const why = DE ? deCheck(l.ru, l.en) : Lex.check(l.ru, l.who, allow, l.en);
       if (why) { drop.push(why); continue; }
       kept.push(a);
       out.push(Object.assign({}, l, { ru: Lex.accent(l.ru) }));
@@ -3991,17 +4300,19 @@ const MiniAI = {
   },
   async storyChat(p, words, signal) {
     const st = DATA.story, recaps = allRecaps().slice(-4), maxW = isA2() ? 11 : 8, reqs = (st.requests || []).slice(0, 2);
+    /* ideas can run to thousands of characters; the small model's context holds a short version */
+    const short = (t) => (t.length > 300 ? t.slice(0, 300).replace(/\s+\S*$/, '') + '…' : t);
     const ask = 'Story premise: ' + st.premise + '\n' + (recaps.length ? 'Story so far:\n' + recaps.map((r) => 'Episode ' + r.n + ': ' + r.recap).join('\n') + '\n' : '') +
-      (reqs.length ? 'Listener idea, build this episode around it: ' + reqs.join('; ') + '\n' : '') + (words.length ? 'Use these words: ' + words.join(', ') + '\n' : '') +
-      'Write episode ' + p.n + ': first "Title:" with a new short Russian title, then 10 lines. One clear scene that follows from the story so far. Write new sentences, do not copy the example.';
-    const g = MINI_PAIRS(5, maxW).replace('root ::= ', 'root ::= "Title: " tw (" " tw){0,4} "\\n" ') + '\ntw ::= [а-яА-ЯёЁ]+';
+      (reqs.length ? 'Listener idea, build this episode around it: ' + reqs.map(short).join('; ') + '\n' : '') + (words.length ? 'Use these words: ' + words.join(', ') + '\n' : '') +
+      'Write episode ' + p.n + ': first "Title:" with a new short ' + TL.name + ' title, then 10 lines. One clear scene that follows from the story so far. Write new sentences, do not copy the example.';
+    const g = MINI_PAIRS(5, maxW).replace('root ::= ', 'root ::= "Title: " tw (" " tw){0,4} "\\n" ') + '\ntw ::= ' + MINI_CH;
     const out = await this.chat(this.prefix().concat([{ role: 'user', content: ask }]), { max: 800, grammar: g, signal, temp: 0.65 });
     this.trace = (this.trace || []).concat([out]).slice(-8);
     const tm = out.match(/^Title:\s*([^\n]+)/m);
     return { title: tm ? tm[1].trim().slice(0, 60) : '', lines: miniLines(out.replace(/^Title:[^\n]*\n/m, ''), 12, maxW + 2), reqs };
   },
   pickWords(max) {
-    const mine = vocabOrder().filter((w) => isCyr(w.ru || w.term)).slice(0, max)
+    const mine = vocabOrder().filter((w) => isTL(w.ru || w.term) || (DE && w.ru)).slice(0, max)
       .map((w) => ({ term: w.term, ru: stripStress(w.ru || w.term), en: w.en || '' }));
     if (mine.length) return mine;
     return DATA.story.words.slice(-12).sort(() => Math.random() - 0.5).slice(0, max).map((w) => ({ term: w.ru, ru: stripStress(w.ru), en: w.en || '' }));
@@ -4020,7 +4331,7 @@ const MiniAI = {
     await Lex.load();
     const a2 = isA2(), maxW = a2 ? 11 : 8, chat = this.useChat();
     const words = this.pickWords(2).map((w) => w.ru), allow = miniAllow(words.filter((w) => !Lex.readings(w).length)), kept = [];
-    let topic = words.length ? 'Маша и ' + words[0] : pick(['Новый день', 'Маша в городе', 'Борис дома', 'Маша и друг', 'Дождь']);
+    let topic = words.length ? T2('Маша и ', 'Lena und ') + words[0] : pick(DE ? ['Ein neuer Tag', 'Lena in der Stadt', 'Bruno zu Hause', 'Lena und ein Freund', 'Regen'] : ['Новый день', 'Маша в городе', 'Борис дома', 'Маша и друг', 'Дождь']);
     const lines = [], seen = chat ? this.exampleKeys() : new Set(), drop = [];
     let consumed = [];
     if (chat) {
@@ -4028,12 +4339,12 @@ const MiniAI = {
       lines.push(...this.vet(r.lines, seen, allow, drop, kept));
       /* an idea counts as used once its words show up; after 2 tries it goes anyway, so one hard idea cannot block the rest */
       consumed = r.reqs.filter((q) => { this.tries[q] = (this.tries[q] || 0) + 1; return miniIdeaUsed(q, lines) || this.tries[q] >= 2; });
-      const bad = r.title ? Lex.check(r.title, 'N', allow) : 'no title';
+      const bad = r.title ? (DE ? deCheck(r.title, '', true) : Lex.check(r.title, 'N', allow)) : 'no title';
       if (bad) drop.push('title: ' + bad); else topic = r.title;
     } else {
       const prev = DATA.archive.find((a) => a.kind === 'story' && a.lines && a.lines.length);
       const cu = Course.lastDone();
-      const prompt = miniHead() + (cu ? miniEp(cu.title.replace(/^.*?\.\s*/, ''), Course.lines(cu), cu.words.slice(0, 3).map((x) => stripStress(x[0])).join(', ')) : miniEp(OFF.ep1.title.replace(/^.*?\.\s*/, ''), OFF.ep1.lines, 'кот, молоко, рыба')) + (a2 ? miniEp('Вчера в парке', MINI_PAST, 'парк, чай') : miniEp('Маша в кафе', MINI_CAFE, 'кафе, кофе')) +
+      const prompt = miniHead() + (cu ? miniEp(cu.title.replace(/^.*?\.\s*/, ''), Course.lines(cu), cu.words.slice(0, 3).map((x) => stripStress(x[0])).join(', ')) : miniEp(OFF.ep1.title.replace(/^.*?\.\s*/, ''), OFF.ep1.lines, T2('кот, молоко, рыба', 'Kater, Milch, Fisch'))) + (a2 ? miniEp(T2('Вчера в парке', 'Gestern im Park'), MINI_PAST, T2('парк, чай', 'Park, Tee')) : miniEp(T2('Маша в кафе', 'Lena im Café'), MINI_CAFE, T2('кафе, кофе', 'Café, Kaffee'))) +
         (prev ? miniEp(String(prev.title || '').replace(/^.*?\.\s*/, ''), prev.lines) : '') + 'Episode: ' + topic + '\n' + (words.length ? 'Words: ' + words.join(', ') + '\n' : '');
       let text = '';
       for (let round = 0; round < 3 && lines.length < 9; round++) {
@@ -4048,9 +4359,9 @@ const MiniAI = {
     Dbg.info('Mini AI episode ' + p.n + ': ' + lines.length + ' usable lines' + (chat ? ', chat format' : ', plain text') + (drop.length ? ', ' + drop.length + ' dropped by the dictionary check (' + drop.slice(0, 4).join('; ') + ')' : '') + (consumed.length ? ', used the idea: ' + consumed.join('; ') : '') + (lines.length < 3 ? ', too few, skipped' : ''));
     if (lines.length < 3) return null;
     miniRepeats(lines);
-    const all = [L('N', 'Но́вый эпизо́д!', 'New episode!'), ...lines, L('T', 'Слу́шай да́льше!', 'Keep listening!')];
+    const all = [L('N', T2('Но́вый эпизо́д!', 'Neue Folge!'), 'New episode!'), ...lines, L('T', T2('Слу́шай да́льше!', 'Hör weiter zu!'), 'Keep listening!')];
     const heard = norm(lines.map((l) => l.ru).join(' '));
-    return { kind: 'story', title: 'Эпизо́д ' + p.n + '. ' + Lex.accent(topic), lines: all, mini: true, chat, model: this.modelName, meta: { episode: p.n, storyId: p.storyId || DATA.story.id, recap: lines.slice(0, 3).map((l) => l.en).join(' '), newWords: [], used: words.filter((w) => hitsText({ term: w }, heard)), consumed, dropped: drop.length } };
+    return { kind: 'story', title: PR.ep + ' ' + p.n + '. ' + Lex.accent(topic), lines: all, mini: true, chat, model: this.modelName, meta: { episode: p.n, storyId: p.storyId || DATA.story.id, recap: lines.slice(0, 3).map((l) => l.en).join(' '), newWords: [], used: words.filter((w) => hitsText({ term: w }, heard)), consumed, dropped: drop.length } };
   },
   async words(signal) {
     await this.ensure();
@@ -4058,7 +4369,7 @@ const MiniAI = {
     const ws = this.pickWords(3).filter((w) => w.en);
     if (!ws.length) return this.story({ n: nextEp(), storyId: DATA.story.id }, signal);
     const maxW = isA2() ? 11 : 8, chat = this.useChat(), seen = chat ? this.exampleKeys() : new Set(), drop = [];
-    const lines = [L('N', 'Твои́ слова́! Слу́шай и повторя́й.', 'Your words! Listen and repeat.')], kept = [];
+    const lines = [L('N', T2('Твои́ слова́! Слу́шай и повторя́й.', 'Deine Wörter! Hör zu und sprich nach.'), 'Your words! Listen and repeat.')], kept = [];
     for (const w of ws) {
       const out = chat
         ? await this.chat(this.prefix().concat([{ role: 'user', content: 'Teach the word "' + w.ru + '" (' + w.en + ') in 4 lines: first the word alone, then 3 short example sentences that use it. Write new sentences, do not copy the example.' }]), { max: 300, grammar: MINI_PAIRS(2, maxW), signal, temp: 0.6 })
@@ -4072,8 +4383,8 @@ const MiniAI = {
     }
     Dbg.info('Mini AI drill: ' + (lines.length - 1) + ' usable lines for ' + ws.map((w) => w.ru).join(', ') + (drop.length ? ', ' + drop.length + ' dropped by the dictionary check (' + drop.slice(0, 4).join('; ') + ')' : ''));
     if (lines.length < 3) return null;
-    lines.push(L('T', 'Молоде́ц!', 'Well done!'));
-    return { kind: 'words', title: 'Слова́: ' + ws.map((w) => Lex.accent(w.ru)).join(', '), lines, mini: true, model: this.modelName, meta: { used: ws.map((w) => w.term), gloss: [], dropped: drop.length } };
+    lines.push(L('T', T2('Молоде́ц!', 'Super!'), 'Well done!'));
+    return { kind: 'words', title: PR.words + ': ' + ws.map((w) => Lex.accent(w.ru)).join(', '), lines, mini: true, model: this.modelName, meta: { used: ws.map((w) => w.term), gloss: [], dropped: drop.length } };
   },
 };
 
@@ -4100,7 +4411,7 @@ function resample(x, from, to) {
 }
 const fmtDur = (sec) => { const s = Math.round(sec); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 /* file names stay ASCII: some systems drop a Cyrillic download name and save the file as "download" */
-const TRANSLIT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const TRANSLIT = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
 const translit = (s) => Array.from(String(s || '')).map((c) => { const l = c.toLowerCase(), t = TRANSLIT[l]; return t == null ? c : c === l ? t : t.charAt(0).toUpperCase() + t.slice(1); }).join('');
 const Export = {
   busy: false,
@@ -4224,7 +4535,7 @@ const MediaKeys = {
       seekforward: () => { wake(); D.skip(); },
     };
     for (const [a, fn] of Object.entries(map)) { try { navigator.mediaSession.setActionHandler(a, fn); this.handlers[a] = fn; } catch (e) {} }
-    this.meta('Povtori FM', 'Nika and Tyoma', 'Russian radio');
+    this.meta('Povtori FM', tr('Nika and Tyoma'), tr('Russian radio'));
     Dbg.info('Media keys: ' + Object.keys(this.handlers).length + ' controls registered');
   },
   /* the browser only routes media keys to a page that plays a media element, so a silent loop runs while the radio plays */
@@ -4257,7 +4568,7 @@ const MediaKeys = {
       x.fillStyle = g; x.fillRect(0, 0, 512, 512);
       x.fillStyle = '#002A32'; x.beginPath(); x.moveTo(0, 360); x.lineTo(512, 300); x.lineTo(512, 512); x.lineTo(0, 512); x.closePath(); x.fill();
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = '700 112px Oswald, "Arial Narrow", sans-serif'; x.fillText('ПОВТОРИ', 256, 196);
+      x.font = (DE ? '700 92px' : '700 112px') + ' Oswald, "Arial Narrow", sans-serif'; x.fillText(stripStress(TL.logo), 256, 196);
       x.save(); x.translate(256, 418); x.rotate(-0.1); x.fillStyle = '#ED254E'; x.fillRect(-78, -44, 156, 88);
       x.fillStyle = '#002A32'; x.font = '700 60px "JetBrains Mono", Consolas, monospace'; x.fillText('FM', 0, 4); x.restore();
       this.art = c.toDataURL('image/png');
@@ -4273,7 +4584,7 @@ const MediaKeys = {
   },
   line(it) {
     const text = it.lang === 'en' || !it.ru ? it.en : stripStress(it.ru);
-    this.meta(String(text || '').slice(0, 140), (it.who === 'T' ? 'Тёма' : 'Ника') + ' · Povtori FM', D.curSeg ? stripStress(D.curSeg.title || '') : 'Povtori FM');
+    this.meta(String(text || '').slice(0, 140), stripStress(it.who === 'T' ? TL.T : TL.N) + ' · Povtori FM', D.curSeg ? stripStress(D.curSeg.title || '') : 'Povtori FM');
   },
   seg(seg) { this.meta(stripStress(seg.title || 'Povtori FM'), 'Povtori FM · ' + (KINDS[seg.kind] || KINDS.story).en, 'Povtori FM'); },
 };
@@ -4286,7 +4597,52 @@ const ICON = {
 const LOG = [], SEGLOG = [];
 const fmtTime = (ts) => { try { return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
 const badge = (sel, v) => { const el = $(sel); if (!el) return; el.hidden = !v; el.textContent = v ? String(v) : ''; };
-function applyStatic(root) { $$('[data-ru]', root || document).forEach((el) => { if (el.dataset.raw == null) el.dataset.raw = el.textContent; el.innerHTML = renderRu(el.dataset.raw, { words: false }).html; }); }
+function localizePage() {
+  document.documentElement.lang = 'en';
+  document.documentElement.dataset.side = LANG;
+  $('#lgRU').setAttribute('aria-pressed', String(!DE)); $('#lgDE').setAttribute('aria-pressed', String(DE));
+  if (!DE) return;
+  document.title = 'Povtori FM · Deutsch';
+  $('#lamp').textContent = 'Auf Sendung';
+  $('#readout').textContent = '98,0 MHz';
+  $$('.st-btn').forEach((b) => { const x = b.querySelector('b'), k = KINDS[b.dataset.kind]; if (x && k) x.textContent = k.ru; });
+  $('#hostN .init').textContent = 'N'; $('#hostT .init').textContent = 'T';
+  $('#segKind').textContent = KINDS.story.ru;
+  $('#playWord').textContent = TL.listen;
+  const walk = document.createTreeWalker($('#app'), NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) { const t = tr(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+  $$('#app [placeholder], #app [aria-label], #app [title]').forEach((el) => ['placeholder', 'aria-label', 'title'].forEach((a) => { const v = el.getAttribute(a); if (v) { const t = tr(v); if (t !== v) el.setAttribute(a, t); } }));
+  $$('#app [lang="ru"]').forEach((el) => el.setAttribute('lang', 'de'));
+  $('#lgRU small').textContent = 'Russian';
+  $('#wordText').placeholder = 'Katze, umbrella, der Laden = shop';
+  $('#dkKb').setAttribute('aria-label', 'German letters');
+  $('#cIntro').textContent = COURSE.length + ' lessons from A1 to A2, written by hand for this German side. The radio plays the next lesson every other segment, then a 3-question quiz. Each lesson\'s words join your word list for review.';
+  $('#dkIntro').textContent = 'Hear a line from the show, type it, and see every wrong letter. The radio pauses while you work. ß and ss count as the same, and punctuation does not count. The buttons type ä, ö, ü and ß.';
+  const stress = $('#optStress'); if (stress && stress.closest('label')) stress.closest('label').hidden = true;
+}
+/* long text boxes show how much room is left */
+function textCounters() {
+  for (const id of ['askText', 'steerText', 'newPremise']) {
+    const el = $('#' + id);
+    if (!el || el.dataset.counted) continue;
+    el.dataset.counted = '1';
+    const c = document.createElement('span'); c.className = 'fine count'; c.id = id + 'Count'; c.setAttribute('aria-live', 'polite');
+    const paint = () => { const n = el.value.length; c.textContent = n > 200 ? n + ' of ' + TEXT_MAX + ' characters' : ''; };
+    el.addEventListener('input', paint);
+    (el.closest('form.row') || el).insertAdjacentElement('afterend', c);
+    paint();
+  }
+}
+/* switching sides reloads the page into the other language; each side keeps its own words, story and progress */
+async function goSide(lg) {
+  if (lg === LANG) return;
+  try { if (S.playing) D.pause(); Progress.save(); } catch (e) {}
+  try { await Promise.race([Promise.all(Object.keys(Store.pend).map((k) => Store.flush(k))), sleep(1500)]); } catch (e) {}
+  SET.lang = lg; saveSet();
+  Dbg.info('Switching to the ' + (lg === 'de' ? 'German' : 'Russian') + ' side'); Dbg.store(true);
+  location.reload();
+}
+function applyStatic(root) { $$('[data-ru]', root || document).forEach((el) => { if (el.dataset.raw == null) el.dataset.raw = DE && el.dataset.de ? el.dataset.de : el.textContent; el.innerHTML = renderRu(el.dataset.raw, { words: false }).html; }); }
 const UI = {
   noteT: {},
   note(sel, text) { const el = $(sel); if (!el) return; el.textContent = text; clearTimeout(this.noteT[sel]); this.noteT[sel] = setTimeout(() => { el.textContent = ''; }, 8000); },
@@ -4305,16 +4661,16 @@ const UI = {
     const k = KINDS[seg.kind] || KINDS.story;
     $('#needle').style.left = pctOf(k.f) + '%';
     $$('.st-btn').forEach((b) => b.classList.toggle('on', b.dataset.kind === (seg.kind === 'course' ? 'story' : seg.kind)));
-    $('#readout').textContent = k.f.toFixed(1).replace('.', ',') + ' МГц';
+    $('#readout').textContent = k.f.toFixed(1).replace('.', ',') + T2(' МГц', ' MHz');
     $('#segKind').textContent = k.ru;
     $('#segTitle').innerHTML = renderRu(seg.title || '', { words: false }).html;
-    $('#segSrc').textContent = seg.kind === 'course' ? 'course · lesson ' + seg.course + ' of ' + COURSE.length + ' · checked Russian' : seg.rerun ? 'rerun' : seg.mini ? 'local AI · ' + (seg.model || 'mini') + ' · may contain mistakes' : seg.offline ? 'studio tape' : 'live · written by ' + (Writer.kind() === 'ollama' ? 'Ollama' : 'Claude');
+    $('#segSrc').textContent = seg.kind === 'course' ? 'course · lesson ' + seg.course + ' of ' + COURSE.length + (DE ? ' · hand-written German' : ' · checked Russian') : seg.rerun ? 'rerun' : seg.mini ? 'local AI · ' + (seg.model || 'mini') + ' · may contain mistakes' : seg.offline ? 'studio tape' : 'live · written by ' + (Writer.kind() === 'ollama' ? 'Ollama' : 'Claude');
     MediaKeys.seg(seg);
   },
   playing(on) {
     $('#icPlay').toggleAttribute('hidden', on); $('#icPause').toggleAttribute('hidden', !on);
     $('#playBtn').setAttribute('aria-label', on ? 'Pause' : 'Listen');
-    $('#playWord').innerHTML = renderRu(on ? 'Па́уза' : 'Слу́шать', { words: false }).html;
+    $('#playWord').innerHTML = renderRu(on ? TL.pause : TL.listen, { words: false }).html;
     $('#playSub').textContent = on ? 'Pause' : 'Listen';
     $('#lamp').classList.toggle('live', on);
   },
@@ -4332,7 +4688,7 @@ const UI = {
     li.className = 'll ' + (it.who === 'T' ? 't' : 'n') + (it.lang === 'en' ? ' en-only' : '');
     const body = it.lang === 'en' ? '<p class="ru">' + renderMixed(it.en) + '</p>' : '<p class="ru" lang="ru">' + renderRu(it.ru).html + '</p>' + (it.en ? '<p class="en">' + esc(it.en) + '</p>' : '');
     const acts = it.lang === 'en' ? '' : '<button type="button" class="ib" data-act="say" data-i="' + i + '" aria-label="Hear this line again, slowly">' + ICON.play + '</button><button type="button" class="ib" data-act="practice" data-i="' + i + '" aria-label="Practice this line in Voice">' + ICON.mic + '</button>';
-    li.innerHTML = '<span class="who">' + (it.who === 'T' ? 'Тёма' : 'Ника') + '</span><div>' + body + '</div><div class="acts">' + acts + '</div>';
+    li.innerHTML = '<span class="who">' + stripStress(it.who === 'T' ? TL.T : TL.N) + '</span><div>' + body + '</div><div class="acts">' + acts + '</div>';
     this.appendLog(li);
     $('#logCount').textContent = LOG.length + (LOG.length === 1 ? ' line' : ' lines');
     Progress.bump('l');
@@ -4351,9 +4707,9 @@ const UI = {
     if (near) ol.scrollTop = ol.scrollHeight;
   },
   preview() {
-    const ol = $('#logList'), seg = LS.get('introDone', false) ? OFF.welcome : OFF.intro;
+    const ol = $('#logList'), seg = LS.get(DK('introDone'), false) ? OFF.welcome : OFF.intro;
     ol.innerHTML = '<li class="ld preview"><span>Coming up</span><b>' + renderRu(seg.title, { words: false }).html + '</b><span>studio tape</span></li>' + seg.lines.slice(0, 6).map((l) =>
-      '<li class="ll preview ' + (l.who === 'T' ? 't' : 'n') + (l.lang === 'en' ? ' en-only' : '') + '"><span class="who">' + (l.who === 'T' ? 'Тёма' : 'Ника') + '</span><div>' +
+      '<li class="ll preview ' + (l.who === 'T' ? 't' : 'n') + (l.lang === 'en' ? ' en-only' : '') + '"><span class="who">' + stripStress(l.who === 'T' ? TL.T : TL.N) + '</span><div>' +
       (l.lang === 'en' ? '<p class="ru">' + renderMixed(l.en) + '</p>' : '<p class="ru" lang="ru">' + renderRu(l.ru, { words: false }).html + '</p><p class="en">' + esc(l.en) + '</p>') + '</div><div class="acts"></div></li>').join('');
     $('#logCount').textContent = 'preview';
   },
@@ -4367,7 +4723,7 @@ const UI = {
     else if (Writer.kind() === 'mini' && MiniAI.state === 'loading') { tone = 'busy'; msg = 'Loading ' + (MiniAI.custom ? MiniAI.custom.name : 'the mini AI from the ai folder') + ': ' + Math.round(MiniAI.progress * 100) + '%. Built-in episodes play meanwhile.'; }
     else if (Gen.inFlight()) { tone = 'busy'; msg = Writer.short() + ' is writing the next ' + (Gen.label || 'segment') + (Gen.lines ? ': ' + Gen.lines + ' lines so far' : '') + '…'; }
     else if (D.ready.length) { tone = 'ok'; msg = 'Up next: ' + stripStress(D.ready[0].title || ''); }
-    else if (!S.started) msg = 'Press Слушать. ' + Writer.short() + ' writes new episodes while you listen.';
+    else if (!S.started) msg = tr('Press Слушать. ') + Writer.short() + ' writes new episodes while you listen.';
     else if (!S.playing) msg = 'Paused. New episodes get written while you listen.';
     else { tone = 'ok'; msg = 'Live. The next segment gets written while you listen.'; }
     el.dataset.tone = tone; tx.textContent = msg;
@@ -4379,14 +4735,14 @@ const UI = {
     if (!Voice.loaded) return;
     if (Voice.hasRu() || AIV.ready() || (AIV.wanted() && AIV.state !== 'failed')) { n.hidden = true; return; }
     n.hidden = false;
-    n.innerHTML = (Voice.broken ? '<b>Speech stopped responding on this device.</b> The show keeps running as text. Reload the page to try again.' : '<b>No Russian voice on this device yet.</b> The show runs as text with timing until you add one.') +
-      '<ul><li>Windows: Settings, Time and language, Speech, Add voices, Russian.</li><li>Mac: System Settings, Accessibility, Spoken Content, System voice, Manage Voices, Russian.</li><li>iPhone: Settings, Accessibility, Spoken Content, Voices, Russian.</li><li>Android: Speech Services by Google, install Russian.</li><li>Fastest fix: open this page in Edge or Chrome on a computer.</li></ul>';
+    n.innerHTML = (Voice.broken ? '<b>Speech stopped responding on this device.</b> The show keeps running as text. Reload the page to try again.' : tr('<b>No Russian voice on this device yet.</b> The show runs as text with timing until you add one.')) +
+      tr('<ul><li>Windows: Settings, Time and language, Speech, Add voices, Russian.</li><li>Mac: System Settings, Accessibility, Spoken Content, System voice, Manage Voices, Russian.</li><li>iPhone: Settings, Accessibility, Spoken Content, Voices, Russian.</li><li>Android: Speech Services by Google, install Russian.</li><li>Fastest fix: open this page in Edge or Chrome on a computer.</li></ul>');
   },
   voiceSelects() {
     const fill = (sel, list, cur) => { sel.innerHTML = list.length ? list.map((v) => '<option value="' + esc(v.voiceURI || v.name) + '"' + (v === cur ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('') : '<option value="">No voice found</option>'; };
     const ru = Voice.sorted(Voice.ru), en = Voice.sorted(Voice.en);
     fill($('#vN'), ru, Voice.sel.N); fill($('#vT'), ru, Voice.sel.T); fill($('#vEN'), en, Voice.sel.EN); fill($('#vET'), en, Voice.sel.ET);
-    $('#voiceInfo').textContent = Voice.ru.length ? Voice.ru.length + ' Russian voice' + (Voice.ru.length > 1 ? 's' : '') + ' found.' + (Voice.ru.length === 1 ? ' Both hosts share it with a pitch shift.' : '') : 'No Russian voice found on this device.';
+    $('#voiceInfo').textContent = Voice.ru.length ? Voice.ru.length + tr(' Russian voice') + (Voice.ru.length > 1 ? 's' : '') + ' found.' + (Voice.ru.length === 1 ? ' Both hosts share it with a pitch shift.' : '') : tr('No Russian voice found on this device.');
   },
   aiv() {
     const el = $('#aiv'); if (!el) return;
@@ -4401,10 +4757,10 @@ const UI = {
       if (say) Dbg.add(AIV.state === 'failed' ? 'warn' : 'info', [say]);
     }
     el.dataset.state = st;
-    if (st === 'device') { msg = 'Device voices are on. Switch to AI voices for neural Nika and Tyoma voices that run in this browser.'; b = ['Use AI voices', () => { SET.engine = 'ai'; saveSet(); $('#optEngine').value = 'ai'; UI.footer(); AIV.start(); UI.aiv(); }]; }
-    else if (st === 'off') { msg = 'Nika and Tyoma speak with Supertonic 3, a neural voice model that runs on this computer. It loads when you press Слушать, from the voice folder, or as a one-time ' + AIV_MB + ' MB download if that folder is missing.'; if (saver || S.started) b = ['Load AI voices', () => AIV.start()]; }
+    if (st === 'device') { msg = tr('Device voices are on. Switch to AI voices for neural Nika and Tyoma voices that run in this browser.'); b = ['Use AI voices', () => { SET.engine = 'ai'; saveSet(); $('#optEngine').value = 'ai'; UI.footer(); AIV.start(); UI.aiv(); }]; }
+    else if (st === 'off') { msg = tr('Nika and Tyoma speak with Supertonic 3, a neural voice model that runs on this computer. It loads when you press Слушать, from the voice folder, or as a one-time ') + AIV_MB + ' MB download if that folder is missing.'; if (saver || S.started) b = ['Load AI voices', () => AIV.start()]; }
     else if (st === 'loading') msg = (VoicePack.present ? 'Loading the AI voices from the voice folder: ' + Math.round(AIV.progress * 100) + '%.' : 'Downloading the AI voices: ' + Math.round(AIV.progress * 100) + '% of about ' + AIV_MB + ' MB.') + ' Device voices fill in until it finishes.';
-    else if (st === 'tuning') msg = 'AI voices loaded. Picking a voice for Nika and one for Tyoma…';
+    else if (st === 'tuning') msg = tr('AI voices loaded. Picking a voice for Nika and one for Tyoma…');
     else if (st === 'ready') msg = 'AI voices on. Speech is generated in this browser and your text stays here.' + (AIV.rtf > 1 ? ' This device is slow for the model, so expect short gaps.' : '');
     else if (st === 'failed') { msg = 'AI voices could not start here: ' + AIV.error + ' Device voices take over.'; b = ['Retry', () => AIV.start()]; }
     tx.textContent = msg;
@@ -4430,7 +4786,7 @@ const UI = {
   speed() { $('#speedVal').textContent = String(SET.speed).replace(/^0/, '0') + '×'; },
   en() { $('#enBtn').setAttribute('aria-pressed', String(SET.enText)); document.body.classList.toggle('no-en', !SET.enText); },
   footer() {
-    $('#footText').textContent = (Writer.kind() === 'claude' ? 'New episodes are written by Claude with your API key. ' : Writer.kind() === 'ollama' ? 'New episodes are written by Ollama on this computer. ' : 'No writer set, so the radio plays built-in episodes. ') + (SET.engine === 'ai' ? 'Nika and Tyoma speak with Supertonic 3, a neural voice model that runs in this browser. ' : 'Voices come from your device. ') +
+    $('#footText').textContent = (Writer.kind() === 'claude' ? 'New episodes are written by Claude with your API key. ' : Writer.kind() === 'ollama' ? 'New episodes are written by Ollama on this computer. ' : 'No writer set, so the radio plays built-in episodes. ') + (SET.engine === 'ai' ? tr('Nika and Tyoma speak with Supertonic 3, a neural voice model that runs in this browser. ') : 'Voices come from your device. ') +
       'Your words, docs, questions and story are saved in this browser. Your API key stays in memory unless you tick Remember.';
   },
   tab(name, soft, init) {
@@ -4457,7 +4813,7 @@ const UI = {
   vocab() {
     const now = Date.now(), list = vocabOrder();
     $('#wordList').innerHTML = list.length ? list.map((w) => {
-      const ru = w.ru || (isCyr(w.term) ? w.term : ''); let en = isCyr(w.term) ? (w.en || '') : (w.en || w.term); if (!ru && norm(en) === norm(w.term)) en = 'the hosts will teach the Russian';
+      const ru = Review.ruOf(w); let en = Review.enOf(w); if (!ru && norm(en) === norm(w.term)) en = tr('the hosts will teach the Russian');
       const due = isDue(w), days = Math.max(1, Math.ceil((w.due - now) / DAY)), stage = Math.min(w.stage, KNOWN_STAGE);
       const pill = due ? '<span class="pill s-onair">due</span>' : isKnown(w) ? '<span class="pill s-answered">known · ' + days + ' d</span>' : '<span class="pill s-queued">in ' + days + ' d</span>';
       const dots = '<span class="srs" title="Review stage ' + stage + ' of ' + KNOWN_STAGE + '" aria-label="Review stage ' + stage + ' of ' + KNOWN_STAGE + '">' + '●'.repeat(stage) + '○'.repeat(KNOWN_STAGE - stage) + '</span>';
@@ -4534,7 +4890,7 @@ const UI = {
   },
   dict() {
     const c = Dict.cur;
-    $('#dkInfo').textContent = c ? 'From: ' + c.src + (c.due ? ' · has a word due for review' : '') + '. ' + (Dict.checked ? 'Checked.' : 'Hear it, then type it.') : 'Lines come from the show. Press Слушать for a while, or use the studio tapes.';
+    $('#dkInfo').textContent = c ? 'From: ' + c.src + (c.due ? ' · has a word due for review' : '') + '. ' + (Dict.checked ? 'Checked.' : 'Hear it, then type it.') : tr('Lines come from the show. Press Слушать for a while, or use the studio tapes.');
     this.dictStats();
   },
   dictResult(r, acc, award) {
@@ -4614,7 +4970,7 @@ const UI = {
     b.textContent = n ? 'Review ' + n + (n === 1 ? ' due word' : ' due words') : 'Nothing due';
     const next = DATA.vocab.filter((w) => !isDue(w) && Review.usable(w)).sort((x, y) => x.due - y.due)[0];
     const days = next ? Math.max(1, Math.ceil((next.due - Date.now()) / DAY)) : 0;
-    $('#revInfo').textContent = n ? 'A 2-minute round. Right answers move a word to its next gap.' : next ? 'Next word is due ' + (days === 1 ? 'tomorrow' : 'in ' + days + ' days') + '.' : DATA.vocab.length ? 'A word needs Russian and a meaning before it can be reviewed.' : 'Add words, or finish a course lesson, to start reviewing.';
+    $('#revInfo').textContent = n ? 'A 2-minute round. Right answers move a word to its next gap.' : next ? 'Next word is due ' + (days === 1 ? 'tomorrow' : 'in ' + days + ' days') + '.' : DATA.vocab.length ? tr('A word needs Russian and a meaning before it can be reviewed.') : 'Add words, or finish a course lesson, to start reviewing.';
   },
   reviewCard() {
     const box = $('#revCard'), c = Review.cur;
@@ -4635,8 +4991,8 @@ const UI = {
           return '<button type="button" class="opt' + st + '" data-ropt="' + i + '"' + (c.answered ? ' disabled' : '') + '>' + mk + esc(o) + '</button>';
         }).join('') + '</div>';
     } else {
-      h += '<p class="fine">Type the Russian for:</p><p class="rev-en">' + esc(en) + '</p>';
-      if (!c.answered) h += '<form class="row" id="revForm"><label class="sr" for="revText">The Russian word</label><input id="revText" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type it in Russian"><button class="btn" type="submit">Check</button></form><div class="kb" id="revKb" role="group" aria-label="Russian keyboard"></div><div class="row"><button type="button" class="btn small ghost" data-rev="giveup">I do not know</button></div>';
+      h += tr('<p class="fine">Type the Russian for:</p><p class="rev-en">') + esc(en) + '</p>';
+      if (!c.answered) h += tr('<form class="row" id="revForm"><label class="sr" for="revText">The Russian word</label><input id="revText" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type it in Russian"><button class="btn" type="submit">Check</button></form><div class="kb" id="revKb" role="group" aria-label="Russian keyboard"></div><div class="row"><button type="button" class="btn small ghost" data-rev="giveup">I do not know</button></div>');
       else h += '<p class="rev-word" lang="ru">' + renderRu(ru, { words: false }).html + '</p><p class="' + (c.ok ? 'rev-ok' : 'rev-bad') + '">' + (c.ok ? (c.close ? '✓ Right, with one letter off. Check the spelling.' : '✓ Right!') : '✗ ' + (c.typed ? 'You typed «' + esc(c.typed) + '».' : 'Here it is.')) + '</p>';
     }
     if (c.answered && !c.ok) h += '<div class="row"><button type="button" class="btn small" data-rev="next">Next</button></div>';
@@ -4654,9 +5010,10 @@ const UI = {
     const box = $('#lex');
     if (!st) { box.hidden = true; box.innerHTML = ''; Lex.anchor = null; return; }
     const head = st.hits && st.hits.length ? st.hits[0].form : st.text;
-    let h = '<div class="lex-top"><b class="lex-w" lang="ru">' + renderRu(head, { words: false }).html + '</b><button type="button" class="x" data-lex="close" aria-label="Close">✕</button></div>';
+    let h = '<div class="lex-top"><b class="lex-w" lang="' + TL.code + '">' + renderRu(head, { words: false }).html + '</b><button type="button" class="x" data-lex="close" aria-label="Close">✕</button></div>';
     const add = (ru, en) => { const on = DATA.vocab.some((w) => lexKey(w.ru || w.term) === lexKey(ru)); return '<button type="button" class="btn small" data-lex="add" data-ru="' + esc(ru) + '" data-en="' + esc(en) + '"' + (on ? ' disabled' : '') + '>' + (on ? 'On your list ✓' : 'Add to my words') + '</button>'; };
-    if (st.loading) h += '<p class="fine">Looking it up…</p>';
+    if (st.de) h += '<p class="fine">No German dictionary in the app yet. Add the word, and Claude or Ollama fill in its meaning.</p><div class="row"><button type="button" class="btn small ghost" data-lex="hear" data-w="' + esc(st.text) + '">Hear it</button>' + add(st.text, '') + '</div>';
+    else if (st.loading) h += '<p class="fine">Looking it up…</p>';
     else if (st.failed) h += '<p class="fine">The dictionary file is missing (data/dict.js). Run Update Povtori FM, or download the app again.</p>';
     else if (!st.hits.length) h += '<p class="fine">Not in the dictionary. It might be a name or a rare form.</p>';
     else {
@@ -4667,7 +5024,7 @@ const UI = {
         return '<div class="lex-e"><p class="lex-head"><span lang="ru">' + renderRu(x.word, { words: false }).html + '</span>' + (pos ? '<span class="pill s-queued">' + pos + g + '</span>' : '') + '</p><p class="lex-en">' + esc(x.en) + '</p>' + form + '<div class="row"><button type="button" class="btn small ghost" data-lex="hear" data-w="' + esc(x.word) + '">Hear it</button>' + add(x.word, x.en) + '</div></div>';
       }).join('');
     }
-    h += '<p class="lex-src">Dictionary: OpenRussian.org, CC BY-SA 4.0</p>';
+    if (!st.de) h += '<p class="lex-src">Dictionary: OpenRussian.org, CC BY-SA 4.0</p>';
     box.innerHTML = h; box.hidden = false;
     this.lexPlace();
   },
@@ -4719,8 +5076,8 @@ const UI = {
     $('#sTitle').innerHTML = renderRu(st.title, { words: false }).html + '<small>Story</small>';
     $('#sPremise').textContent = st.premise;
     const eps = allRecaps().slice().reverse();
-    $('#sEps').innerHTML = eps.length ? eps.map((r) => '<li><b>Episode ' + r.n + (r.title ? ' · <span lang="ru">' + renderRu(r.title, { words: false }).html + '</span>' : '') + '</b><span class="fine">' + esc(r.recap) + '</span></li>').join('') : '<li class="empty">Episode 1 airs when you press Слушать.</li>';
-    $('#steerNote').textContent = st.requests.length ? 'Ideas waiting for the next episode: ' + st.requests.join(' · ') : '';
+    $('#sEps').innerHTML = eps.length ? eps.map((r) => '<li><b>Episode ' + r.n + (r.title ? ' · <span lang="ru">' + renderRu(r.title, { words: false }).html + '</span>' : '') + '</b><span class="fine">' + esc(r.recap) + '</span></li>').join('') : tr('<li class="empty">Episode 1 airs when you press Слушать.</li>');
+    $('#steerNote').textContent = st.requests.length ? 'Ideas waiting for the next episode: ' + st.requests.map((r) => clip(r, 160)).join(' · ') : '';
   },
   vBusy(t, keep) { const out = $('#vOut'); if (!keep) out.innerHTML = ''; let p = $('#vBusy'); if (!p) { p = document.createElement('p'); p.id = 'vBusy'; p.className = 'fine'; out.appendChild(p); } p.textContent = t; },
   vError(t) { $('#vOut').innerHTML = '<p class="fine" style="color:var(--bad)">' + esc(t) + '</p>'; },
@@ -4737,7 +5094,7 @@ const UI = {
     const box = document.createElement('div'); box.className = 'rating';
     box.innerHTML = '<div class="big"><b>' + r.score + '</b><span class="fine">out of 10</span><span>' + (r.badge ? '<span lang="ru">' + renderRu(r.badge, { words: false }).html + '</span>' : '') + (r.badgeEn ? ' <span class="w-en">' + esc(r.badgeEn) + '</span>' : '') + '</span></div>' +
       (r.tips.length ? '<ul>' + r.tips.map((t) => '<li>' + renderMixed(t) + '</li>').join('') + '</ul>' : '') +
-      '<p class="fine">' + (r.live ? 'Rated live by the hosts' : 'Rated by the studio meter') + ' from ' + m.speechSec.toFixed(1) + ' s of speech. ' + (S.playing ? 'Playing on air now.' : 'Press Слушать to hear it on air.') + '</p>';
+      '<p class="fine">' + (r.live ? 'Rated live by the hosts' : 'Rated by the studio meter') + ' from ' + m.speechSec.toFixed(1) + ' s of speech. ' + (S.playing ? 'Playing on air now.' : tr('Press Слушать to hear it on air.')) + '</p>';
     $('#vOut').appendChild(box);
   },
 };
@@ -4786,7 +5143,7 @@ function bind() {
     const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
     UI.tab(n.dataset.tab); n.focus(); e.preventDefault();
   });
-  $('#askForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#askText').value.trim(); if (!v) return; $('#askText').value = ''; Inbox.add(v); });
+  $('#askForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#askText').value.trim(); if (!v) return; $('#askText').value = ''; $('#askText').dispatchEvent(new Event('input')); Inbox.add(v); });
   $('#askChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { $('#askText').value = c.dataset.q; $('#askText').focus(); } });
   $('#inboxList').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) Inbox.remove(b.dataset.del); });
   $('#wordForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#wordText').value.trim(); if (!v) return; $('#wordText').value = ''; Vocab.add(v); });
@@ -4813,7 +5170,11 @@ function bind() {
   $('#gameBtn').addEventListener('click', () => { wake(); Game.start(); });
   $('#vFile').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) { wake(); VoiceCheck.handle(f); } });
   $('#vChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) $('#vTarget').value = c.dataset.p; });
-  $('#steerForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#steerText').value.trim(); if (!v) return; $('#steerText').value = ''; Story.steer(v); });
+  $('#lgRU').addEventListener('click', () => goSide('ru'));
+  $('#lgDE').addEventListener('click', () => goSide('de'));
+  /* long text boxes: Ctrl+Enter or Cmd+Enter sends, Enter makes a new line */
+  for (const [box, form] of [['#askText', '#askForm'], ['#steerText', '#steerForm']]) $(box).addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $(form).requestSubmit(); } });
+  $('#steerForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#steerText').value.trim(); if (!v) return; $('#steerText').value = ''; $('#steerText').dispatchEvent(new Event('input')); Story.steer(v); });
   $('#newStoryBtn').addEventListener('click', () => { const v = $('#newPremise').value.trim(); if (v.length < 8) { UI.toast('Describe the new story in a few words first.'); return; } $('#newPremise').value = ''; Story.restart(v); });
   $('#logList').addEventListener('click', (e) => {
     const sv = e.target.closest('[data-save]'); if (sv) { Export.mp3(saveFor(sv.dataset.save)); return; }
@@ -4915,6 +5276,8 @@ function bind() {
 
 /* ---------- boot ---------- */
 async function boot() {
+  localizePage();
+  textCounters();
   Dbg.info('Povtori FM v' + VERSION + ' started ' + (location.protocol === 'file:' ? 'from a folder' : 'at ' + location.host) + ' · ' + (navigator.userAgentData && navigator.userAgentData.brands ? navigator.userAgentData.brands.map((b) => b.brand + ' ' + b.version).filter((b) => !/Not/.test(b)).join(', ') : navigator.userAgent));
   applyStatic();
   $('#optEnVoice').checked = SET.enVoice; $('#optStress').checked = SET.stress; $('#optAutoGame').checked = SET.autoGame; $('#optGap').value = SET.gap; $('#optEngine').value = SET.engine; $('#optQuiz').checked = SET.quiz; $('#optCourse').checked = SET.course !== false; $('#optCourseWords').checked = SET.courseWords !== false;
@@ -4922,7 +5285,7 @@ async function boot() {
   MediaKeys.init();
   $('#vTarget').value = PHRASE_IDEAS[0];
   UI.segment({ kind: 'story', title: DATA.story.title, offline: true });
-  UI.line({ who: 'N', ru: 'Нажми́ «Слу́шать» и повторя́й.', en: 'Press Listen, then repeat after the hosts.' });
+  UI.line({ who: 'N', ru: T2('Нажми́ «Слу́шать» и повторя́й.', 'Drück auf «Hören» und sprich nach.'), en: 'Press Listen, then repeat after the hosts.' });
   UI.inbox(); UI.vocab(); UI.docs(); UI.game(); UI.story(); UI.footer(); UI.preview();
   UI.tab(SET.tab || 'inbox', false, true);
   migrateWriter();
@@ -4946,7 +5309,7 @@ async function boot() {
   UI.inbox(); UI.vocab(); UI.docs(); UI.game(); UI.story(); UI.footer(); UI.saves(); UI.dictStats(); UI.course(); UI.review();
   if (SET.tab === 'prog') UI.progress();
   if (SET.tab === 'dict') Dict.next();
-  if (!S.started) { const nu = Course.on() && Course.unit(Course.nextN()); UI.segment(nu ? { kind: 'course', course: nu.n, title: 'Next: ' + nu.title, offline: true } : { kind: 'story', title: DATA.story.episode ? 'Next: Эпизо́д ' + (DATA.story.episode + 1) + ' · ' + DATA.story.title : DATA.story.title, offline: true }); UI.preview(); }
+  if (!S.started) { const nu = Course.on() && Course.unit(Course.nextN()); UI.segment(nu ? { kind: 'course', course: nu.n, title: 'Next: ' + nu.title, offline: true } : { kind: 'story', title: DATA.story.episode ? 'Next: ' + PR.ep + ' ' + (DATA.story.episode + 1) + ' · ' + DATA.story.title : DATA.story.title, offline: true }); UI.preview(); }
   if (S.playing) Inbox.process();
   Progress.start();
   Dbg.info('Loaded your data: ' + DATA.vocab.length + ' words, story episode ' + DATA.story.episode + ', ' + DATA.docs.length + ' docs, storage ' + Store.mode + ', level ' + SET.level);
@@ -4954,7 +5317,7 @@ async function boot() {
   const seen = LS.get('seenVersion', '');
   if (seen !== VERSION) {
     LS.set('seenVersion', VERSION);
-    if (seen || LS.get('introDone', false)) { $('#news').open = true; UI.toast('Povtori FM updated to v' + VERSION + '. See What’s new at the bottom.'); }
+    if (seen || LS.get(DK('introDone'), false)) { $('#news').open = true; UI.toast('Povtori FM updated to v' + VERSION + '. See What’s new at the bottom.'); }
   }
 }
 boot();

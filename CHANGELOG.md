@@ -2,6 +2,14 @@
 
 The app shows the same log under **What's new** at the bottom of the page.
 
+## v2.4.0 (2026-12-07)
+
+- **German side.** A **Русский / Deutsch** switch at the top. Deutsch turns the radio into *Wiederhole FM*: hosts Nina and Tom, the story of Lena and her ginger cat Bruno in Berlin, German studio tapes and guessing games, German labels on the dial, tabs and buttons, and the German AI voices (Supertonic 3 speaks German, the app sends it `de`). Device voices switch to German ones (`de-DE`). The German side keeps its own words, story, docs, game score, progress and course in storage keys that start with `de:`, so switching back finds the Russian side as you left it. The page reloads when you switch.
+- **German course.** 12 hand-written lessons from A1 to A2 in `data/course-de.js`: greetings, *der/die/das*, family, numbers, the café, likes, daily routine and word order, shopping, the Perfekt with *haben* and with *sein*. 168 lines, 97 words, 36 quiz questions. Finished lessons add their words to your German list.
+- **German writers.** Claude and Ollama get German rules (nouns capitalized and taught with their article, *du* between friends, German words inside English tips in «guillemets» so the German voice reads them). The mini AI gets German examples and a grammar that allows ä, ö, ü, ß. A check on 153 common nouns drops mini AI lines with the wrong article (*einen Hähnchen*) or an English line that names something else (*Hut* as "cat"). All 263 built-in German lines pass it.
+- **German practice tools.** Dictation and the review round have ä, ö, ü and ß buttons, and ß counts as ss. The guessing game takes answers with or without an article (*der Apfel*, *Apfel*, *apple*). Tap a German word to hear it or add it to your list. Word entries work both ways: *der Laden = shop* and *shop = der Laden*.
+- **Longer text.** Questions, story ideas and new story ideas take up to 5000 characters (from 600, 200 and 500), with a counter past 200 characters. The story idea box is now a text area. Ctrl+Enter or Cmd+Enter sends. Long ideas show short in the waiting list, the writers get them whole, and the mini AI gets the first 300 characters. Ollama gets an 8192-token context so long questions fit.
+
 ## v2.3.0 (2026-11-21)
 
 - **New look: Red (Crayola) `#ED254E` and Gunmetal `#002A32`.** A red header band across the page with a diagonal cut and hand-drawn doodles (crown, star, dots, crosses), white cards, a red tuning dial with gunmetal markings, red action buttons, and Oswald (bold condensed, with Cyrillic) for the logo and headings. Dark mode puts the cards on gunmetal. Text colors keep at least 4.5:1 contrast: gunmetal on white is 15:1, white on the button red `#D81B47` is 5:1.

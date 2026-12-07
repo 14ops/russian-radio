@@ -1,8 +1,8 @@
 # Povtori FM
 
-**v2.3.0** · [Change log](CHANGELOG.md)
+**v2.4.0** · [Change log](CHANGELOG.md)
 
-An endless Russian radio show for A1 and A2 learners. Two hosts, Nika and Tyoma, tell a story that never ends, repeat key phrases for you to say out loud, answer your questions on air, drill your own words and docs, run a guessing game, and score your voice.
+An endless Russian radio show for A1 and A2 learners, now with a German side. Two hosts, Nika and Tyoma, tell a story that never ends, repeat key phrases for you to say out loud, answer your questions on air, drill your own words and docs, run a guessing game, and score your voice.
 
 Everything runs in the browser. No install, no build step.
 
@@ -11,7 +11,12 @@ Everything runs in the browser. No install, no build step.
 - From a USB stick or any folder: download the repo, open the folder, double-click `Povtori FM.html`. Chrome or Edge work best.
 - As a website: turn on GitHub Pages for this repo (Settings, Pages, deploy from the `main` branch, root folder). Then open `https://14ops.github.io/russian-radio/`.
 
-Press **Слушать** to start.
+Press **Слушать** to start (**Hören** on the German side).
+
+## New in v2.4.0
+
+- **German side**: tap **Deutsch** at the top. Hosts Nina and Tom, the story of Lena and her cat Bruno in Berlin, a 12-lesson German course from A1 to A2, German voices, games, quizzes and dictation. It keeps its own words and progress.
+- **Longer text**: questions and story ideas take up to 5000 characters.
 
 ## New in v2.3.0
 
